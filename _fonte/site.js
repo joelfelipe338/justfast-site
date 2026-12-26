@@ -63,14 +63,22 @@ const passos = $$('[data-passo]');
 const tema = () => { const y = scrollY, d = $('.dentro').offsetTop - innerHeight * 0.45, fora = $('.palco').offsetHeight - 70; topo.classList.toggle('dia', y > d); topo.classList.toggle('solido', y > fora || (!cena && y > 40)); };
 addEventListener('scroll', tema, { passive: true });
 (async () => {
-  const cv = $('#cena'); let ok = false; try { const t = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !(window.__teste || window.__forca) }); ok = !!t; t?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}
-  if (!ok || navigator.connection?.saveData) { document.documentElement.classList.add('sem3d'); tema(); return; }
+  const cv = $('#cena'); let ok = false, fraca = false;
+  try { // sem aceleração de vídeo o 3D ainda roda, em modo leve
+    const t = document.createElement('canvas').getContext('webgl2'); ok = !!t;
+    if (t) { const x = t.getExtension('WEBGL_debug_renderer_info'), nome = t.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : t.RENDERER); fraca = /swiftshader|llvmpipe|basic render|software/i.test(nome) && !window.__teste; t.getExtension('WEBGL_lose_context')?.loseContext(); }
+  } catch {}
+  const volta = (motivo) => { console.warn('3D indisponível:', motivo); evento('sem_3d', { motivo: String(motivo).slice(0, 90) }); cena = null; document.documentElement.classList.remove('com3d'); document.documentElement.classList.add('sem3d'); tema(); };
+  // rede instável: tenta de novo antes de desistir
+  const baixa = async () => { let erro; for (let i = 0; i < 4; i++) { try { return await import(new URL('./cena.js?v=' + __VERSAO_CENA__ + (i ? '-' + i : ''), import.meta.url).href); } catch (e) { erro = e; await new Promise((r) => setTimeout(r, 700 * 2 ** i)); } } throw erro; };
+  const prazo = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+  if (!ok) { volta('sem WebGL2'); return; }
   document.documentElement.classList.add('com3d'); // já reserva as alturas
   if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
   try {
-    const [{ iniciaCena }] = await Promise.all([import('./cena.js'), ...['italic 800 40px "Anybody Variable"', '700 40px "Hanken Grotesk Variable"', '700 40px Caveat'].map((f) => document.fonts.load(f).catch(() => {}))]);
-    let foco = -2; cena = iniciaCena(cv, { base: D.base, calmo, prefs, aoMudar: (S, f) => { if (f !== foco) { foco = f; passos.forEach((p, i) => p.setAttribute('aria-current', i === f ? 'step' : 'false')); } } });
+    const [{ iniciaCena }] = await Promise.all([baixa(), ...['italic 800 40px "Anybody Variable"', '700 40px "Hanken Grotesk Variable"', '700 40px Caveat'].map((f) => prazo(document.fonts.load(f).catch(() => {}), 2500))]);
+    let foco = -2; cena = iniciaCena(cv, { base: D.base, calmo, fraca, prefs, aoFalhar: volta, aoMudar: (S, f) => { if (f !== foco) { foco = f; passos.forEach((p, i) => p.setAttribute('aria-current', i === f ? 'step' : 'false')); } } });
     cv.classList.add('viva'); passos.forEach((p, i) => (p.onclick = () => cena.irPara(i))); if (window.__teste) window.__cena = cena;
-  } catch (err) { console.warn('3D indisponível', err); document.documentElement.classList.replace('com3d', 'sem3d'); }
+  } catch (err) { volta(err); }
   tema();
 })();

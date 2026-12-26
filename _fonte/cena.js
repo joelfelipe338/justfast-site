@@ -11,14 +11,14 @@ const PASSO = 16; // distância entre as estações, no eixo x
 export function iniciaCena(canvas, op) {
   const { base, calmo, prefs } = op;
   const estreita = matchMedia('(max-aspect-ratio:9/10),(max-width:760px)'); // igual ao estilo.css
-  const leve = Math.min(innerWidth, innerHeight) < 700;
+  const fraca = !!op.fraca, leve = fraca || Math.min(innerWidth, innerHeight) < 700;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: !!window.__teste, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: !!window.__teste, antialias: !fraca, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1;
   // nitidez: em tela comum desenha a 1,5x e reduz, o que alisa as bordas; nunca abaixo da resolução da tela
-  const nativo = devicePixelRatio || 1, piso = Math.min(nativo, 1.5);
-  let dpr = Math.min(Math.max(nativo, 1.5), 2);
+  const nativo = devicePixelRatio || 1, piso = fraca ? 0.4 : Math.min(nativo, 1.5);
+  let dpr = fraca ? 0.7 : Math.min(Math.max(nativo, 1.5), 2);
   const cena = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 900);
 
@@ -64,11 +64,11 @@ export function iniciaCena(canvas, op) {
 
   /* ---------- água ---------- */
   const agua = new Water(new THREE.PlaneGeometry(900, 900), {
-    textureWidth: leve ? 320 : 512, textureHeight: leve ? 320 : 512,
+    textureWidth: fraca ? 160 : leve ? 320 : 512, textureHeight: fraca ? 160 : leve ? 320 : 512,
     waterNormals: ondas(), sunDirection: V(0, 1, 0), sunColor: 0xffffff, waterColor: 0x020c3a, distortionScale: 0.85, fog: true,
   });
   agua.material.uniforms.size.value = 6.5;
-  const reflete = agua.onBeforeRender; let economia = false, nQ = 0; // em placa fraca, o reflexo atualiza em quadros alternados
+  const reflete = agua.onBeforeRender; let economia = fraca, nQ = 0; // em placa fraca, o reflexo atualiza em quadros alternados
   agua.onBeforeRender = function (...a) { if (economia && ++nQ % 2) return; reflete.apply(this, a); };
   agua.rotation.x = -Math.PI / 2; cena.add(agua);
 
@@ -266,10 +266,12 @@ export function iniciaCena(canvas, op) {
     const sobe = (k) => smoothstep(1 - Math.abs(clamp(S, 0, 4) - k), 0.15, 0.95); // emerge da água
     const balanco = (n) => (calmo ? 0 : Math.sin(tempo * 0.8 + n * 1.7) * 0.035);
 
+    // giro do arraste: tem inércia e sempre volta para a frente, em qualquer estação
+    if (!arr) { gx += vx; vx *= Math.pow(0.02, dt); if (Math.abs(vx) < 0.01) { gx = Math.atan2(Math.sin(gx), Math.cos(gx)); gx *= Math.pow(0.12, dt); } gy *= Math.pow(0.15, dt); }
+
     if (est[0].visible) {
       const y0 = alto ? 2.0 : 2.0, ab = abertura;
       logo.position.y = y0 + balanco(0) - (1 - sobe(0)) * 0.5; logo.scale.setScalar(1);
-      if (!arr) { gx += vx; vx *= 0.94; gx *= Math.abs(vx) < 0.002 ? 0.985 : 1; gy *= 0.97; if (Math.abs(gx) > Math.PI && Math.abs(vx) < 0.002) gx -= Math.sign(gx) * Math.PI * 2; }
       logo.rotation.set(gy + py * 0.12, (calmo ? -0.2 : -0.16 + Math.sin(tempo * 0.45) * 0.17) + gx + px * 0.45 + S * 0.9, 0);
       for (const [m, at] of [[J, 0.12], [F, 0.24]]) { const e = sai((ab - at) / 0.42); m.position.x = -(1 - e) * 11; m.scale.x = 1 + (1 - e) * 5; m.visible = ab > at; }
       const an = sai((ab - 0.02) / 0.7); anel.geometry.setDrawRange(0, Math.floor(an * SEG) * LADO * 6);
@@ -309,16 +311,20 @@ export function iniciaCena(canvas, op) {
   }
   let tFim = 0;
 
+  // a placa pode reiniciar (troca de driver, notebook que dorme): espera voltar; se não voltar, usa a versão com fotos
+  let perdido = 0;
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); viva = false; cancelAnimationFrame(rodando); rodando = 0; perdido = setTimeout(() => op.aoFalhar?.('contexto perdido'), 6000); });
+  canvas.addEventListener('webglcontextrestored', () => { clearTimeout(perdido); perdido = 0; setTimeout(() => { pintaTudo(); acorda(); }, 0); });
   let ultimo = 0, conta = 0, soma = 0, viva = true, rodando = 0, lentas = 0; const inicio = performance.now();
   function laco(t) {
     rodando = 0; if (!viva) return; const dt = Math.min(0.05, (t - ultimo) / 1000 || 0.016), bruto = t - ultimo; ultimo = t;
     const [S, L] = posicao(scrollY), k = calmo ? 1 : 1 - Math.exp(-dt * 6), antes = Sx; Sx += (S - Sx) * k; Lx += (L - Lx) * k; if (Math.abs(S - Sx) < 0.0005) Sx = S;
     vel += ((Sx - antes) / Math.max(dt, 0.001) - vel) * 0.2; pinta(Sx, Lx, dt); op.aoMudar?.(Sx, api.foco);
-    if (bruto < 200 && t - inicio > 4000) { soma += bruto; if (++conta === 60) { lentas = soma / 60 > 20 ? lentas + 1 : 0; if (lentas === 2) { lentas = 0; if (dpr > piso) { dpr = Math.max(piso, dpr * 0.85); mede(); } else economia = true; } soma = conta = 0; } }
+    if (bruto < 1000 && t - inicio > 4000) { soma += bruto; if (++conta >= 60 || soma > 2500) { lentas = soma / conta > (fraca ? 45 : 20) ? lentas + 1 : 0; if (lentas === 2) { lentas = 0; if (dpr > piso) { dpr = Math.max(piso, dpr * 0.85); mede(); } else economia = true; } soma = conta = 0; } }
     rodando = requestAnimationFrame(laco);
   }
-  const acorda = () => { if (window.__teste) { canvas.style.visibility = scrollY < fim ? "" : "hidden"; return; } const v = !document.hidden && scrollY < fim; if (v && !rodando) { viva = true; ultimo = performance.now(); conta = soma = 0; rodando = requestAnimationFrame(laco); } viva = v; canvas.style.visibility = scrollY < fim ? '' : 'hidden'; };
-  addEventListener('scroll', acorda, { passive: true }); document.addEventListener('visibilitychange', acorda);
+  const acorda = () => { if (perdido) return; if (window.__teste) { canvas.style.visibility = scrollY < fim ? "" : "hidden"; return; } const v = !document.hidden && scrollY < fim; if (v && !rodando) { viva = true; ultimo = performance.now(); conta = soma = 0; rodando = requestAnimationFrame(laco); } viva = v; canvas.style.visibility = scrollY < fim ? '' : 'hidden'; };
+  addEventListener('scroll', acorda, { passive: true }); document.addEventListener('visibilitychange', acorda); addEventListener('pageshow', acorda);
   let larg = innerWidth; addEventListener('resize', () => { if (leve && innerWidth === larg) { return; } larg = innerWidth; mede(); });
   new ResizeObserver(() => mede()).observe(document.querySelector('main'));
 
@@ -329,6 +335,7 @@ export function iniciaCena(canvas, op) {
     irPara(n) { const [a, b] = faixas[4]; scrollTo({ top: a + (b - a) * (0.12 + ((n + 0.5) / 4) * 0.88), behavior: calmo ? 'auto' : 'smooth' }); },
     economiza(v) { economia = v; },
     teste(S, L, t, k = 1) { viva = false; cancelAnimationFrame(rodando); if (canvas.dataset.pronta !== innerWidth + 'x' + innerHeight) { mede(); canvas.dataset.pronta = innerWidth + 'x' + innerHeight; } tempo = t ?? 8; tFim = 2.6; abertura = 1; if (S >= 5) { api.viu = true; kApp = k; alvoK = 1; } pinta(S, L, 0.0001); },
+    gira(v) { gx = v; vx = 0; for (let i = 0; i < 180; i++) pinta(5, 0.5, 1 / 60); return +gx.toFixed(3); },
     abre(a) { viva = false; cancelAnimationFrame(rodando); mede(); abertura = a; tempo = a * 2.6; pinta(0, 0, 0.0001); },
     pronto: () => new Promise((r) => { THREE.DefaultLoadingManager.onLoad = r; }),
   };

@@ -10,11 +10,14 @@ const CORES = [['#0a5cff', 'Azul'], ['#e0452f', 'Vermelho'], ['#0e8a5f', 'Verde'
 fs.mkdirSync(path.join(sai, 'assets/fontes'), { recursive: true });
 const nm = fs.existsSync(path.join(aqui, 'node_modules')) ? path.join(aqui, 'node_modules') : path.join(aqui, '../node_modules');
 for (const [a, b] of [['@fontsource-variable/anybody/files/anybody-latin-standard-italic.woff2', 'anybody.woff2'], ['@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2', 'hanken.woff2'], ['@fontsource/caveat/files/caveat-latin-700-normal.woff2', 'caveat.woff2']]) fs.copyFileSync(path.join(nm, a), path.join(sai, 'assets/fontes', b));
-for (const f of fs.readdirSync(path.join(sai, 'assets'))) if (/^cena-.*\.js$/.test(f)) fs.rmSync(path.join(sai, 'assets', f));
-await build({ entryPoints: [path.join(aqui, 'site.js')], outdir: path.join(sai, 'assets'), entryNames: '[name]', chunkNames: 'cena-[hash]', bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none' });
-const css = (await build({ entryPoints: [path.join(aqui, 'estilo.css')], bundle: true, minify: true, write: false, external: ['*.woff2'] })).outputFiles[0].text;
+// Nomes fixos (cena.js, site.js) com ?v=: uma página guardada no cache nunca pede um arquivo que já foi apagado.
+const md5 = (f) => createHash('md5').update(fs.readFileSync(path.join(sai, 'assets', f))).digest('hex').slice(0, 8);
+const op = { outdir: path.join(sai, 'assets'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none' };
+await build({ ...op, entryPoints: [path.join(aqui, 'cena.js')] });
+await build({ ...op, entryPoints: [path.join(aqui, 'site.js')], define: { __VERSAO_CENA__: JSON.stringify(md5('cena.js')) } });
+const css = (await build({ entryPoints: [path.join(aqui, 'estilo.css')], bundle: true, minify: true, write: false, external: ['*.woff2', 'IMG/*'] })).outputFiles[0].text;
 
-const versao = createHash('md5').update(fs.readFileSync(path.join(sai, 'assets/site.js'))).digest('hex').slice(0, 8);
+const versao = md5('site.js');
 for (const c of ['pt', 'en', 'es']) {
   const t = T[c], b = c === 'pt' ? '' : '../', r = RAMOS[c], pag = (h) => (h[0] === '#' ? h : b + h);
   const zap = (m, cls, tx) => `<a class="${cls}" href="${ZAP}${encodeURIComponent(m)}" target="_blank" rel="noopener">${tx}</a>`;

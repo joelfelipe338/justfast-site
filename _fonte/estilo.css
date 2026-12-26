@@ -120,6 +120,7 @@ summary:after{content:"+";font-size:1.7rem;line-height:1;font-weight:500}[open]>
 .frase{font-size:clamp(1.45rem,2.9vw,2.6rem);line-height:1.75;font-weight:500;max-width:27em;margin-top:.9em}
 .frase input,.frase select{background:none;border:0;border-bottom:3px solid var(--vivo);border-radius:0;color:var(--gelo);font-weight:700;padding:0 .15em;width:9.5em;max-width:100%;line-height:1.3}.frase input[type=email]{width:12em}.frase select{width:auto;cursor:pointer}.frase option{color:var(--noite);font-size:1rem}
 .frase i{font-style:normal}
+.sem3d .abertura{background:#061048 url(IMG/fundo.webp) 70% 50%/cover}
 .sem3d :is(.previa,.leva-previa){display:none}
 .frase ::placeholder{color:#8fb4e8;opacity:1;font-weight:500}.frase select:invalid{color:#8fb4e8;font-weight:500}
 .recado{display:block;margin:1.8em 0;max-width:44em}.recado span{font-weight:700;display:block;margin-bottom:.5em}.recado textarea{width:100%;background:#101c66;border:2px solid #4c6cc4;border-radius:3px;padding:14px;resize:vertical}
