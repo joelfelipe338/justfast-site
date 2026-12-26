@@ -1,0 +1,15 @@
+{
+  "name": "justfast-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gerar": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0",
+    "esbuild": "0.28.2",
+    "@fontsource-variable/anybody": "6.0.0",
+    "@fontsource-variable/hanken-grotesk": "6.0.0",
+    "@fontsource/caveat": "6.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "name": "Just Fast Technologies",
+ "url": "https://justfast.com.br",
+ "logo": "https://justfast.com.br/imagens/logo_completa_2.png",
+ "image": "https://justfast.com.br/imagens/bannerUrl.png",
+ "description": "Criação de sites profissionais, aplicativos mobile, sistemas web e soluções com inteligência artificial para empresas. Chatbots com IA, geração de conteúdo dinâmico e atendimento 100% remoto.",
+ "email": "justfast.tech@gmail.com",
+ "telephone": "+55-84-986028006",
+ "areaServed": [
+  "BR",
+  "US",
+  "PT",
+  "GB",
+  "DE",
+  "AE",
+  "SA"
+ ],
+ "serviceType": [
+  "Criação de sites",
+  "Desenvolvimento de aplicativos",
+  "Design UI/UX",
+  "Desenvolvimento de e-commerce",
+  "Criação de landing pages",
+  "Desenvolvimento de sistemas web",
+  "Chatbot com inteligência artificial",
+  "Integração de IA em sites e apps"
+ ],
+ "priceRange": "$$",
+ "contactPoint": {
+  "@type": "ContactPoint",
+  "telephone": "+55-84-986028006",
+  "contactType": "customer service",
+  "availableLanguage": [
+   "Portuguese",
+   "English",
+   "Spanish"
+  ]
+ },
+ "sameAs": []
+}

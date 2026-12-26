@@ -1,0 +1,122 @@
+[
+ {
+  "p": {
+   "pt": "Quanto tempo leva para desenvolver um projeto?",
+   "en": "How long does it take to develop a project?",
+   "es": "¿Cuánto tiempo lleva desarrollar un proyecto?"
+  },
+  "r": {
+   "pt": "Depende da complexidade. Um site institucional leva em média 2 a 4 semanas, enquanto sistemas e apps mais complexos podem levar de 1 a 3 meses. Na call inicial, definimos prazos realistas para o seu projeto.",
+   "en": "It depends on complexity. An institutional website takes on average 2 to 4 weeks, while more complex systems and apps can take 1 to 3 months. In the initial call, we set realistic deadlines for your project.",
+   "es": "Depende de la complejidad. Un sitio institucional tarda en promedio de 2 a 4 semanas, mientras que sistemas y apps más complejos pueden llevar de 1 a 3 meses. En la llamada inicial, definimos plazos realistas para tu proyecto."
+  }
+ },
+ {
+  "p": {
+   "pt": "Qual o investimento para criar um site ou app?",
+   "en": "What's the investment to create a website or app?",
+   "es": "¿Cuál es la inversión para crear un sitio web o app?"
+  },
+  "r": {
+   "pt": "Cada projeto é único, por isso trabalhamos com orçamentos personalizados. O pagamento é flexível: pode ser parcelado em até 4 vezes, pago por marcos do projeto — e a última parcela só é cobrada após o site ou app estar publicado e funcionando. Agende uma call para conversarmos sobre suas necessidades.",
+   "en": "Each project is unique, so we work with custom budgets. Payment is flexible: it can be split into up to 4 installments, paid by project milestones — and the last installment is only charged after the site or app is published and working. Schedule a call to discuss your needs.",
+   "es": "Cada proyecto es único, por eso trabajamos con presupuestos personalizados. El pago es flexible: puede dividirse en hasta 4 cuotas, pagadas por hitos del proyecto — y la última cuota solo se cobra después de que el sitio o app esté publicado y funcionando. Agenda una llamada para conversar sobre tus necesidades."
+  }
+ },
+ {
+  "p": {
+   "pt": "Como funciona o processo de trabalho?",
+   "en": "How does the work process work?",
+   "es": "¿Cómo funciona el proceso de trabajo?"
+  },
+  "r": {
+   "pt": "Começamos com uma call de briefing para entender seu projeto. Depois, enviamos uma proposta detalhada. Aprovada, iniciamos o desenvolvimento com atualizações frequentes até a entrega final.",
+   "en": "We start with a briefing call to understand your project. Then, we send a detailed proposal. Once approved, we begin development with frequent updates until final delivery.",
+   "es": "Comenzamos con una llamada de briefing para entender tu proyecto. Luego, enviamos una propuesta detallada. Aprobada, iniciamos el desarrollo con actualizaciones frecuentes hasta la entrega final."
+  }
+ },
+ {
+  "p": {
+   "pt": "Vocês oferecem suporte após a entrega?",
+   "en": "Do you offer support after delivery?",
+   "es": "¿Ofrecen soporte después de la entrega?"
+  },
+  "r": {
+   "pt": "Sim! Oferecemos suporte contínuo e manutenção para garantir que tudo funcione perfeitamente. Estamos sempre disponíveis para ajustes e melhorias.",
+   "en": "Yes! We offer ongoing support and maintenance to ensure everything works perfectly. We're always available for adjustments and improvements.",
+   "es": "¡Sí! Ofrecemos soporte continuo y mantenimiento para garantizar que todo funcione perfectamente. Estamos siempre disponibles para ajustes y mejoras."
+  }
+ },
+ {
+  "p": {
+   "pt": "Vocês fazem contrato?",
+   "en": "Do you provide a contract?",
+   "es": "¿Hacen contrato?"
+  },
+  "r": {
+   "pt": "Sim! Todo projeto é formalizado com contrato, garantindo segurança e transparência para ambas as partes. O contrato detalha escopo, prazos, valores, condições de pagamento e entregas — para que você tenha total tranquilidade do início ao fim.",
+   "en": "Yes! Every project is formalized with a contract, ensuring security and transparency for both parties. The contract details scope, deadlines, pricing, payment terms and deliverables — so you have complete peace of mind from start to finish.",
+   "es": "¡Sí! Todo proyecto se formaliza con contrato, garantizando seguridad y transparencia para ambas partes. El contrato detalla alcance, plazos, valores, condiciones de pago y entregas — para que tengas total tranquilidad de inicio a fin."
+  }
+ },
+ {
+  "p": {
+   "pt": "Como funciona o pagamento?",
+   "en": "How does payment work?",
+   "es": "¿Cómo funciona el pago?"
+  },
+  "r": {
+   "pt": "O pagamento é feito por marcos do projeto e pode ser parcelado em até 4 vezes, dependendo do valor. Você acompanha cada etapa e só paga conforme o progresso. A última parcela só é cobrada após o site ou app estar publicado e funcionando em produção — você não paga tudo antes de ver o resultado.",
+   "en": "Payment is made by project milestones and can be split into up to 4 installments, depending on the total value. You follow each stage and only pay as progress is made. The last installment is only charged after the site or app is published and working in production — you don't pay everything before seeing the result.",
+   "es": "El pago se realiza por hitos del proyecto y puede dividirse en hasta 4 cuotas, dependiendo del valor. Acompañas cada etapa y solo pagas conforme avanza el progreso. La última cuota solo se cobra después de que el sitio o app esté publicado y funcionando en producción — no pagas todo antes de ver el resultado."
+  }
+ },
+ {
+  "p": {
+   "pt": "Existem custos mensais para manter no ar?",
+   "en": "Are there monthly costs to keep it online?",
+   "es": "¿Hay costos mensuales para mantenerlo en línea?"
+  },
+  "r": {
+   "pt": "Sim, todo projeto online tem custos de manutenção que variam conforme os recursos utilizados. Um site simples com hospedagem básica custa R$50/mês. Projetos com banco de dados e autenticação ficam entre R$50 e R$200/mês. Já apps completos com sistema de pagamento, assinaturas e inteligência artificial podem custar de R$200 a R$500/mês. Na proposta, detalhamos exatamente quais serão os custos mensais do seu projeto.",
+   "en": "Yes, every online project has maintenance costs that vary based on the features used. A simple website with basic hosting costs $15/month. Projects with database and authentication range from $15 to $50/month. Full apps with payment systems, subscriptions and artificial intelligence can cost from $50 to $150/month. In our proposal, we detail exactly what the monthly costs of your project will be.",
+   "es": "Sí, todo proyecto online tiene costos de mantenimiento que varían según los recursos utilizados. Un sitio simple con hosting básico cuesta $15/mes. Proyectos con base de datos y autenticación van de $15 a $50/mes. Apps completas con sistema de pago, suscripciones e inteligencia artificial pueden costar de $50 a $150/mes. En nuestra propuesta, detallamos exactamente cuáles serán los costos mensuales de tu proyecto."
+  }
+ },
+ {
+  "p": {
+   "pt": "E se eu não gostar do resultado?",
+   "en": "What if I don't like the result?",
+   "es": "¿Y si no me gusta el resultado?"
+  },
+  "r": {
+   "pt": "Trabalhamos com aprovação por etapas — cada fase do projeto só avança após sua validação. Se algo não estiver do seu agrado, ajustamos antes de seguir em frente. Você participa de todo o processo e tem revisões incluídas dentro do escopo contratado.",
+   "en": "We work with stage-by-stage approval — each phase only moves forward after your validation. If something isn't to your liking, we adjust before moving on. You participate in the entire process and have revisions included within the contracted scope.",
+   "es": "Trabajamos con aprobación por etapas — cada fase solo avanza después de tu validación. Si algo no es de tu agrado, ajustamos antes de seguir adelante. Participas de todo el proceso y tienes revisiones incluidas dentro del alcance contratado."
+  }
+ },
+ {
+  "p": {
+   "pt": "Eu sou dono do código e do projeto?",
+   "en": "Do I own the code and the project?",
+   "es": "¿Soy dueño del código y del proyecto?"
+  },
+  "r": {
+   "pt": "Sim! Após a conclusão do pagamento, todo o código-fonte, domínio, acessos e credenciais são transferidos integralmente para você. O projeto é 100% seu.",
+   "en": "Yes! After payment is completed, all source code, domain, access and credentials are fully transferred to you. The project is 100% yours.",
+   "es": "¡Sí! Después de completar el pago, todo el código fuente, dominio, accesos y credenciales se transfieren íntegramente a ti. El proyecto es 100% tuyo."
+  }
+ },
+ {
+  "p": {
+   "pt": "Preciso entender de tecnologia?",
+   "en": "Do I need to understand technology?",
+   "es": "¿Necesito entender de tecnología?"
+  },
+  "r": {
+   "pt": "Não! Cuidamos de toda a parte técnica. Você só precisa nos dizer o que precisa e validar as entregas. Explicamos tudo de forma simples e acompanhamos você em cada etapa.",
+   "en": "No! We handle all the technical side. You just need to tell us what you need and validate the deliveries. We explain everything simply and guide you through every step.",
+   "es": "¡No! Nos encargamos de toda la parte técnica. Solo necesitas decirnos lo que necesitas y validar las entregas. Explicamos todo de forma simple y te acompañamos en cada etapa."
+  }
+ }
+]

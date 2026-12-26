@@ -159,3 +159,28 @@ Para o tipo de serviço aparecer nos emails recebidos:
 3. Edite o template usado no formulário
 4. Adicione `{{service}}` onde quiser que o serviço apareça (ex: no corpo do email)
 5. Salve o template
+
+---
+
+## Home em 3D (desde 26/12/2026)
+
+A home é gerada. **Não edite `index.html`, `en/index.html` e `es/index.html` à mão**: a próxima geração apaga a mudança.
+
+| O que mudar | Arquivo |
+|-------------|---------|
+| Textos e preços (PT, EN, ES) | `_fonte/textos.mjs` |
+| Dúvidas frequentes | `_fonte/faq.json` |
+| Depoimentos | `_fonte/depoimentos.json` |
+| Cores e layout | `_fonte/estilo.css` |
+| Cena 3D | `_fonte/cena.js` |
+| Telas do app de prévia | `_fonte/telas.js` |
+
+Para gerar de novo (precisa do Node 20.11 ou mais novo):
+
+```bash
+cd _fonte
+npm install
+npm run gerar
+```
+
+O blog e o portfólio continuam sendo editados direto no HTML. O 3D não abre com dois cliques no arquivo; para ver no computador, rode `npx serve` na pasta do site.
