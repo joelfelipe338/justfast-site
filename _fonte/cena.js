@@ -25,37 +25,33 @@ export function iniciaCena(canvas, op) {
   /* ---------- céu ---------- */
   const uCeu = {
     zen: { value: COR('#040a3c') }, mei: { value: COR('#0c1f7a') }, hor: { value: COR('#59b8ff') },
-    sol: { value: V(0, 0, -1) }, corSol: { value: COR('#ffd2a0') }, noite: { value: 1 }, brilho: { value: 0 }, t: { value: 0 },
+    sol: { value: V(0, 0, -1) }, corSol: { value: COR('#ffd2a0') }, noite: { value: 1 }, brilho: { value: 0 }, t: { value: 0 }, nuvem: { value: nuvens() },
   };
   const ceu = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, uniforms: uCeu,
     vertexShader: `varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `
-      varying vec3 d; uniform vec3 zen,mei,hor,sol,corSol; uniform float noite,brilho,t;
+      varying vec3 d; uniform vec3 zen,mei,hor,sol,corSol; uniform float noite,brilho,t; uniform sampler2D nuvem;
       float h3(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-      float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-      float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-        return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
-      float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n2(p); p=p*2.03+7.; a*=.5; } return s; }
       void main(){
         vec3 v=normalize(d); float h=max(v.y,0.);
         vec3 c=mix(hor,mei,smoothstep(0.,.17,h)); c=mix(c,zen,smoothstep(.1,.5,h));
         float s=max(dot(v,sol),0.);
         c+=corSol*(pow(s,9.)*.28+pow(s,90.)*.5)*brilho*smoothstep(-.02,.02,v.y);
         c+=vec3(1.,.93,.8)*smoothstep(.99935,.9996,s)*3.*brilho;
-        vec2 q=vec2(v.x,v.z)/(h+.09); float nu=fbm(q*vec2(.55,1.9)+vec2(t*.006,0.));
+        vec2 q=vec2(v.x,v.z)/(h+.09); float nu=h>.001?textureLod(nuvem,(q*vec2(.55,1.9)+vec2(t*.006,0.))/32.,0.).r:0.;
         nu=smoothstep(.5,.86,nu)*smoothstep(.015,.1,h)*smoothstep(.55,.2,h);
         vec3 cn=mix(mix(mei,hor,.55),mix(vec3(1.),corSol,.45),brilho);
         c=mix(c,cn,nu*mix(.35,.62,brilho));
-        vec3 g=v*150., ce=floor(g); float e=h3(ce);
+        if(noite>.01){ vec3 g=v*150., ce=floor(g); float e=h3(ce);
         float es=step(.9965,e)*smoothstep(.42,.05,length(fract(g)-.5));
-        c+=es*noite*smoothstep(.05,.3,h)*(.6+.4*sin(t*1.7+e*900.))*vec3(.85,.93,1.)*1.3;
+        c+=es*noite*smoothstep(.05,.3,h)*(.6+.4*sin(t*1.7+e*900.))*vec3(.85,.93,1.)*1.3; }
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   }));
-  ceu.frustumCulled = false; cena.add(ceu);
+  ceu.frustumCulled = false; /* por último: só pinta onde nada cobre */ ceu.renderOrder = 5; cena.add(ceu);
   cena.fog = new THREE.Fog('#59b8ff', 40, 330);
 
   // [zênite, meio, horizonte, cor da água, altura do sol, noite, brilho]
@@ -68,12 +64,22 @@ export function iniciaCena(canvas, op) {
 
   /* ---------- água ---------- */
   const agua = new Water(new THREE.PlaneGeometry(900, 900), {
-    textureWidth: leve ? 320 : 768, textureHeight: leve ? 320 : 768,
+    textureWidth: leve ? 320 : 512, textureHeight: leve ? 320 : 512,
     waterNormals: ondas(), sunDirection: V(0, 1, 0), sunColor: 0xffffff, waterColor: 0x020c3a, distortionScale: 0.85, fog: true,
   });
   agua.material.uniforms.size.value = 6.5;
+  const reflete = agua.onBeforeRender; let economia = false, nQ = 0; // em placa fraca, o reflexo atualiza em quadros alternados
+  agua.onBeforeRender = function (...a) { if (economia && ++nQ % 2) return; reflete.apply(this, a); };
   agua.rotation.x = -Math.PI / 2; cena.add(agua);
 
+  function nuvens() { // ruído pronto numa textura que se repete, em vez de calcular em cada pixel
+    const N = 512, C = 32, dado = new Uint8Array(N * N), soma = new Float32Array(N * N); let s = 5; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let o = 0, a = 0.5, c = C; o < 4; o++, a *= 0.5, c *= 2) { const m = Float32Array.from({ length: c * c }, r), k = c / N;
+      for (let y = 0; y < N; y++) { const v = y * k, iy = v | 0, fy = v - iy, sy = fy * fy * (3 - 2 * fy), A = iy * c, B = ((iy + 1) % c) * c;
+        for (let x = 0; x < N; x++) { const u = x * k, ix = u | 0, fx = u - ix, sx = fx * fx * (3 - 2 * fx), jx = (ix + 1) % c, p = m[A + ix] + (m[A + jx] - m[A + ix]) * sx, q = m[B + ix] + (m[B + jx] - m[B + ix]) * sx; soma[y * N + x] += a * (p + (q - p) * sy); } } }
+    for (let i = 0; i < soma.length; i++) dado[i] = Math.min(255, soma[i] * 262);
+    const t = new THREE.DataTexture(dado, N, N, THREE.RedFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+  }
   function ondas() {
     const N = 256, dado = new Uint8Array(N * N * 4), w = [];
     let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -308,7 +314,7 @@ export function iniciaCena(canvas, op) {
     rodando = 0; if (!viva) return; const dt = Math.min(0.05, (t - ultimo) / 1000 || 0.016), bruto = t - ultimo; ultimo = t;
     const [S, L] = posicao(scrollY), k = calmo ? 1 : 1 - Math.exp(-dt * 6), antes = Sx; Sx += (S - Sx) * k; Lx += (L - Lx) * k; if (Math.abs(S - Sx) < 0.0005) Sx = S;
     vel += ((Sx - antes) / Math.max(dt, 0.001) - vel) * 0.2; pinta(Sx, Lx, dt); op.aoMudar?.(Sx, api.foco);
-    if (bruto < 200 && t - inicio > 4000) { soma += bruto; if (++conta === 60) { lentas = soma / 60 > 26 ? lentas + 1 : 0; if (lentas === 2 && dpr > piso) { dpr = Math.max(piso, dpr * 0.85); lentas = 0; mede(); } soma = conta = 0; } }
+    if (bruto < 200 && t - inicio > 4000) { soma += bruto; if (++conta === 60) { lentas = soma / 60 > 20 ? lentas + 1 : 0; if (lentas === 2) { lentas = 0; if (dpr > piso) { dpr = Math.max(piso, dpr * 0.85); mede(); } else economia = true; } soma = conta = 0; } }
     rodando = requestAnimationFrame(laco);
   }
   const acorda = () => { if (window.__teste) { canvas.style.visibility = scrollY < fim ? "" : "hidden"; return; } const v = !document.hidden && scrollY < fim; if (v && !rodando) { viva = true; ultimo = performance.now(); conta = soma = 0; rodando = requestAnimationFrame(laco); } viva = v; canvas.style.visibility = scrollY < fim ? '' : 'hidden'; };
@@ -321,7 +327,8 @@ export function iniciaCena(canvas, op) {
     atualiza(comRabisco) { pintaTudo(); pop = 1; if (comRabisco) { giro = 1; kApp = 0; alvoK = 1; } },
     rabisco(liga) { alvoK = liga ? 0 : 1; },
     irPara(n) { const [a, b] = faixas[4]; scrollTo({ top: a + (b - a) * (0.12 + ((n + 0.5) / 4) * 0.88), behavior: calmo ? 'auto' : 'smooth' }); },
-    teste(S, L, t, k = 1) { viva = false; cancelAnimationFrame(rodando); mede(); tempo = t ?? 8; tFim = 2.6; abertura = 1; if (S >= 5) { api.viu = true; kApp = k; alvoK = 1; } pinta(S, L, 0.0001); },
+    economiza(v) { economia = v; },
+    teste(S, L, t, k = 1) { viva = false; cancelAnimationFrame(rodando); if (canvas.dataset.pronta !== innerWidth + 'x' + innerHeight) { mede(); canvas.dataset.pronta = innerWidth + 'x' + innerHeight; } tempo = t ?? 8; tFim = 2.6; abertura = 1; if (S >= 5) { api.viu = true; kApp = k; alvoK = 1; } pinta(S, L, 0.0001); },
     abre(a) { viva = false; cancelAnimationFrame(rodando); mede(); abertura = a; tempo = a * 2.6; pinta(0, 0, 0.0001); },
     pronto: () => new Promise((r) => { THREE.DefaultLoadingManager.onLoad = r; }),
   };
