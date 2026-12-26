@@ -1,667 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Que é um Dashboard e Por Que Sua Empresa Precisa de Um | Just Fast Technologies</title>
-    <meta name="description" content="Descubra o que é um dashboard personalizado para empresa, como um painel de gestão visual transforma dados em decisões e por que sua empresa precisa de um. Saiba mais com a Just Fast Technologies.">
-    <meta name="keywords" content="dashboard personalizado empresa, painel de gestão, dashboard para negócios, painel de controle empresarial, dashboard sob medida, KPI dashboard, painel de dados">
-    <meta name="author" content="Just Fast Technologies">
-    <link rel="canonical" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <link rel="alternate" hreflang="pt-BR" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <link rel="alternate" hreflang="en" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <link rel="alternate" hreflang="es" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <link rel="alternate" hreflang="x-default" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon_32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="../imagens/favicon_192.png">
-    <link rel="apple-touch-icon" href="../imagens/favicon_192.png">
-    <meta name="theme-color" content="#2196F3">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://justfast.com.br/blog/o-que-e-dashboard.html">
-    <meta property="og:title" content="O Que é um Dashboard e Por Que Sua Empresa Precisa de Um | Just Fast Technologies">
-    <meta property="og:description" content="Descubra o que é um dashboard personalizado, como ele transforma dados em decisões e por que sua empresa precisa de um.">
-    <meta property="og:image" content="https://justfast.com.br/imagens/bannerUrl.png">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:locale:alternate" content="es_ES">
-    <meta property="og:site_name" content="Just Fast Technologies">
-    <meta property="article:published_time" content="2026-09-15">
-    <meta property="article:author" content="Just Fast Technologies">
-    <meta property="article:section" content="Dashboard">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="O Que é um Dashboard e Por Que Sua Empresa Precisa de Um">
-    <meta name="twitter:description" content="Descubra o que é um dashboard personalizado, como ele transforma dados em decisões e por que sua empresa precisa de um.">
-    <meta name="twitter:image" content="https://justfast.com.br/imagens/bannerUrl.png">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "O Que é um Dashboard e Por Que Sua Empresa Precisa de Um",
-      "description": "Descubra o que é um dashboard personalizado para empresa, como um painel de gestão visual transforma dados em decisões.",
-      "image": "https://justfast.com.br/imagens/bannerUrl.png",
-      "author": {
-        "@type": "Organization",
-        "name": "Just Fast Technologies",
-        "url": "https://justfast.com.br"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Just Fast Technologies",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://justfast.com.br/imagens/logo_completa_2.png"
-        }
-      },
-      "datePublished": "2026-09-15",
-      "dateModified": "2026-09-15",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://justfast.com.br/blog/o-que-e-dashboard.html"
-      }
-    }
-    </script>
-
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: #111128;
-            color: #e8e8f0;
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.75;
-            font-size: 16px;
-            overflow-x: hidden;
-        }
-
-        a { color: #64B5F6; text-decoration: none; transition: color 0.3s ease; }
-        a:hover { color: #2196F3; }
-
-        /* ===== NAVBAR ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 16px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(17, 17, 40, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(33, 150, 243, 0.08);
-        }
-        .navbar-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .navbar-logo .navbar-icon {
-            height: 38px;
-        }
-        .navbar-logo .navbar-text {
-            height: 18px;
-        }
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: #b8b8cc;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            position: relative;
-            padding: 6px 0;
-            transition: color 0.3s, text-shadow 0.3s;
-        }
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #2196F3, #64B5F6, #2196F3, transparent);
-            border-radius: 2px;
-            transform: translateX(-50%);
-            transition: width 0.4s ease;
-        }
-        .nav-links a:hover {
-            color: #fff;
-            text-shadow: 0 0 12px rgba(33, 150, 243, 0.6);
-        }
-        .nav-links a:hover::before {
-            width: 100%;
-        }
-        .nav-links a:active {
-            transform: scale(0.95);
-        }
-
-        /* ===== MENU TOGGLE ===== */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            z-index: 1001;
-        }
-        .menu-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: #b8b8cc;
-            border-radius: 2px;
-            transition: 0.3s;
-        }
-        .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        /* ===== ARTICLE WRAPPER ===== */
-        .article-wrapper { max-width: 820px; margin: 0 auto; padding: 100px 40px 60px; }
-
-        /* ===== ARTICLE HEADER ===== */
-        .article-header { margin-bottom: 48px; }
-        .article-tag {
-            display: inline-block;
-            background: rgba(33, 150, 243, 0.15);
-            color: #64B5F6;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-        .article-header h1 {
-            font-size: 2.4rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #e8e8f0 0%, #64B5F6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            color: #7a7a90;
-            font-size: 14px;
-        }
-        .article-meta span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .article-meta svg {
-            width: 16px;
-            height: 16px;
-            stroke: #64B5F6;
-            fill: none;
-            stroke-width: 2;
-        }
-        .article-divider {
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #2196F3, #64B5F6);
-            border-radius: 2px;
-            margin: 40px 0;
-        }
-
-        /* ===== ARTICLE CONTENT ===== */
-        .article-content h2 {
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin: 48px 0 20px;
-            color: #e8e8f0;
-            position: relative;
-            padding-left: 16px;
-        }
-        .article-content h2::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 4px;
-            bottom: 4px;
-            width: 3px;
-            background: linear-gradient(180deg, #2196F3, #64B5F6);
-            border-radius: 2px;
-        }
-        .article-content h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin: 32px 0 14px;
-            color: #c0c0d8;
-        }
-        .article-content p {
-            color: #c0c0d0;
-            font-size: 16px;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-        .article-content ul, .article-content ol {
-            color: #c0c0d0;
-            font-size: 16px;
-            margin: 0 0 20px 24px;
-            line-height: 1.8;
-        }
-        .article-content li {
-            margin-bottom: 8px;
-        }
-        .article-content strong {
-            color: #e8e8f0;
-        }
-        .article-content li strong {
-            color: #64B5F6;
-        }
-
-        /* ===== GLASS CARD ===== */
-        .glass-card {
-            background: rgba(26, 26, 58, 0.5);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(33, 150, 243, 0.15);
-            border-radius: 16px;
-            padding: 32px;
-            margin: 32px 0;
-        }
-        .glass-card h3 {
-            margin-top: 0 !important;
-        }
-
-        /* ===== COMPARISON TABLE ===== */
-        .comparison-wrapper {
-            overflow-x: auto;
-            margin: 24px 0;
-        }
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-        }
-        .comparison-table th {
-            background: rgba(33, 150, 243, 0.15);
-            color: #64B5F6;
-            text-align: left;
-            padding: 12px 16px;
-            font-weight: 600;
-            border-bottom: 2px solid rgba(33, 150, 243, 0.3);
-        }
-        .comparison-table td {
-            padding: 12px 16px;
-            border-bottom: 1px solid rgba(100, 181, 246, 0.1);
-            color: #d0d0e0;
-        }
-        .comparison-table tr:hover td {
-            background: rgba(33, 150, 243, 0.05);
-        }
-
-        /* ===== CTA SECTION ===== */
-        .cta-section {
-            text-align: center;
-            margin-top: 56px;
-            margin-bottom: 40px;
-        }
-        .cta-card {
-            background: rgba(26, 26, 58, 0.5);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(33, 150, 243, 0.25);
-            border-radius: 20px;
-            padding: 48px 32px;
-        }
-        .cta-card h2 {
-            border: none !important;
-            margin-top: 0 !important;
-            font-size: 1.8rem;
-            margin-bottom: 16px !important;
-            padding-left: 0;
-        }
-        .cta-card h2::before {
-            display: none;
-        }
-        .cta-card p {
-            color: #bbbbd0;
-            font-size: 1.05rem;
-            margin-bottom: 28px;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .cta-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #2196F3, #1565C0);
-            color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 600;
-            padding: 14px 36px;
-            border-radius: 50px;
-            text-decoration: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
-        }
-        .cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.5);
-            color: #ffffff;
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            background: rgba(13, 13, 34, 0.6);
-            padding: 40px 40px 24px;
-            text-align: center;
-        }
-        .footer img {
-            height: 80px;
-            margin-bottom: 20px;
-            opacity: 0.85;
-        }
-        .footer p {
-            color: #7a7a90;
-            font-size: 14px;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px 24px;
-            margin-bottom: 16px;
-            list-style: none;
-            flex-wrap: wrap;
-            padding: 0 16px;
-        }
-        .footer-links a {
-            color: #8a8aa0;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-        .footer-links a:hover {
-            color: #2196F3;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .navbar { padding: 14px 20px; }
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background: rgba(17, 17, 40, 0.97);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                flex-direction: column;
-                padding: 80px 32px 32px;
-                gap: 8px;
-                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                border-left: 1px solid rgba(33, 150, 243, 0.1);
-            }
-            .nav-links.active { right: 0; }
-            .nav-links a { font-size: 16px; padding: 12px 0; }
-            .menu-toggle { display: flex; }
-            .article-wrapper { padding: 80px 20px 40px; }
-            .article-header h1 { font-size: 1.7rem; }
-            .article-content h2 { font-size: 1.3rem; }
-            .footer { padding: 32px 20px 20px; }
-            .footer-links { gap: 12px 16px; }
-            .footer-links a { font-size: 13px; }
-            .cta-card { padding: 32px 20px; }
-            .cta-card h2 { font-size: 1.4rem; }
-            .glass-card { padding: 24px 20px; }
-            .comparison-table th, .comparison-table td { padding: 10px 12px; font-size: 0.85rem; }
-        }
-        @media (max-width: 480px) {
-            .article-header h1 { font-size: 1.45rem; }
-            .article-meta { flex-direction: column; align-items: flex-start; gap: 8px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Que é um Dashboard e Por Que Sua Empresa Precisa de Um | Just Fast</title>
+<meta name="description" content="Descubra o que é um dashboard personalizado para empresa, como um painel de gestão visual transforma dados em decisões e por que sua empresa precisa de um. Saiba mais com a Just Fast Technologies.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Just Fast Technologies">
+<link rel="canonical" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
+<link rel="alternate" hreflang="pt-BR" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
+<link rel="alternate" hreflang="en" href="https://justfast.com.br/en/blog/o-que-e-dashboard.html">
+<link rel="alternate" hreflang="es" href="https://justfast.com.br/es/blog/o-que-e-dashboard.html">
+<link rel="alternate" hreflang="x-default" href="https://justfast.com.br/blog/o-que-e-dashboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Just Fast Technologies">
+<meta property="og:title" content="O Que é um Dashboard e Por Que Sua Empresa Precisa de Um | Just Fast">
+<meta property="og:description" content="Descubra o que é um dashboard personalizado para empresa, como um painel de gestão visual transforma dados em decisões e por que sua empresa precisa de um. Saiba mais com a Just Fast Technologies.">
+<meta property="og:url" content="https://justfast.com.br/blog/o-que-e-dashboard.html">
+<meta property="og:image" content="https://justfast.com.br/assets/capas/o-que-e-dashboard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://justfast.com.br/assets/capas/o-que-e-dashboard.jpg">
+<meta name="theme-color" content="#07104a">
+<link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon_32.png">
+<link rel="apple-touch-icon" href="../imagens/favicon_192.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="preload" href="../assets/fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fontes/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<style>@font-face{font-family:Anybody Variable;src:url(../assets/fontes/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-style:italic;font-display:swap}@font-face{font-family:Hanken Grotesk Variable;src:url(../assets/fontes/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Caveat;src:url(../assets/fontes/caveat.woff2) format("woff2");font-weight:700;font-display:swap}:root{--noite:#07104a;--azul:#0a43d6;--vivo:#0e8dff;--gelo:#8df0ff;--manha:#eef5ff;--sol:#ffc27d;--linha:#c4d6f0;--margem:clamp(20px,5vw,84px);--alt:100vh}@supports (height:100svh){:root{--alt:100svh}}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{font:400 1.0625rem/1.55 Hanken Grotesk Variable,system-ui,sans-serif;color:var(--noite);background:var(--manha);overflow-x:clip}h1,h2{font-family:Anybody Variable,Arial Black,sans-serif;font-style:italic;font-weight:800;font-stretch:122%;line-height:1.04;letter-spacing:-.018em;text-wrap:balance}h1{font-size:clamp(2.15rem,4.6vw,4.7rem)}h2{font-size:clamp(1.75rem,3.3vw,3.2rem)}p{text-wrap:pretty}a{color:inherit;text-underline-offset:.2em}img{max-width:100%;height:auto;display:block}ul,ol{list-style:none;padding:0}button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--vivo);outline-offset:3px;border-radius:4px}.pular{position:absolute;left:-999px;z-index:20;background:#fff;padding:12px 18px}.pular:focus{left:12px;top:12px}[hidden]{display:none!important}.botao{display:inline-block;padding:.86em 1.5em;font-weight:700;line-height:1.2;text-decoration:none;border:2px solid transparent;background:none;cursor:pointer;border-radius:3px;transform:skew(-9deg);transition:background-color .18s,color .18s}.sol{background:var(--sol);color:var(--noite)}.sol:hover{background:#ffd7a8}.azul{background:var(--azul);color:#fff}.azul:hover{background:var(--noite)}.vazado{border-color:#fff;color:#fff}.vazado:hover{background:#fff;color:var(--noite)}.linha{border-color:var(--noite)}.linha:hover{background:var(--noite);color:#fff}.botao:disabled{opacity:.6;cursor:wait}.pequeno{padding:.6em 1.1em;font-size:.95rem}.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.8em}.topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:28px;padding:14px var(--margem);color:#fff;transition:color .3s,background-color .3s}.marca{margin-right:auto;display:grid}.marca img{grid-area:1/1;width:clamp(128px,12vw,168px);transition:opacity .3s}.marca .dia{opacity:0}.topo.dia{color:var(--noite)}.topo.dia .marca .noite{opacity:0}.topo.dia .marca .dia{opacity:1}.topo.solido{background:var(--noite);color:#fff}.topo.solido.dia{background:var(--manha);color:var(--noite)}.topo nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:.98rem}.topo nav a{text-decoration:none}.topo nav a:hover{text-decoration:underline}.idiomas{display:flex;gap:10px;font-size:.88rem}.idiomas a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.abre-menu{display:none;background:none;border:2px solid currentColor;border-radius:3px;padding:.45em .9em;font-weight:700}.sugere{position:fixed;left:50%;bottom:16px;transform:translate(-50%);z-index:12;background:#fff;color:var(--noite);padding:10px 14px 10px 18px;border-radius:4px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);font-size:.95rem}.sugere a{font-weight:700}.sugere button{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px}#cena{position:fixed;inset:0;width:100%;height:var(--alt);z-index:0;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}#cena.viva{opacity:1}#cena.girando{cursor:grabbing}.palco{position:relative;background:linear-gradient(#040a3c,#0c1f7a 90vh,#1c4db8 45%,#2f6fd6 62%,#cfe4ff 78%)}.com3d .palco{background:linear-gradient(#040a3c,#0c1f7a 50vh,#3f9bf0 100vh,transparent 100vh);background:none;pointer-events:none}.com3d body{background:#07104a}.com3d .palco :is(a,button,input,label,fieldset){pointer-events:auto}.etapa{position:relative;color:#fff}.etapa .fixo{min-height:var(--alt);padding:110px var(--margem) 60px;display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:5vw;align-items:center}.etapa .texto{position:relative;z-index:1}.sub,.etapa .texto>p{font-size:clamp(1.06rem,1.35vw,1.3rem);max-width:34em}.etapa .texto>p{margin-top:1.1em}.etapa .texto>.veloz{font-size:1rem;margin-top:1.6em}.elo{font-weight:700;font-size:1.06rem}.com3d .projeto .fixo{align-items:start;padding-top:calc(var(--alt)*.2)}.dentro,.previa{color:var(--noite)}.figura{display:flex;gap:18px;justify-content:center;align-items:center}.figura img{border-radius:10px;min-width:0;flex:0 1 auto;max-height:70vh}.com3d .figura{display:none}.com3d .fixo{position:sticky;top:0;height:var(--alt);min-height:0}.com3d .abertura{height:calc(var(--alt)*1.15)}.com3d .projeto{height:calc(var(--alt)*1.55);margin-top:calc(var(--alt)*.35)}.com3d .dentro{height:calc(var(--alt)*3.6);margin-top:calc(var(--alt)*.35)}.com3d .previa{height:calc(var(--alt)*1.4);margin-top:calc(var(--alt)*.35)}html:not(.com3d) .so3d{display:none}.passos{margin-top:1.6em;display:grid;gap:4px;max-width:31em}.passos button{display:block;width:100%;text-align:left;border:0;border-left:5px solid rgba(7,16,74,.22);background:none;padding:.65em 1em;cursor:pointer;transition:background-color .25s,border-color .25s}.passos b{display:block;font-size:1.2rem}.passos span{display:block}.passos [aria-current=step]{border-color:var(--azul);background:#fff}.previa .texto{max-width:33rem}.campo{display:block;margin-top:1.3em}.campo span,legend{font-weight:700;padding:0;margin-bottom:.45em;display:block}.campo input{width:100%;padding:.75em .9em;border:2px solid var(--noite);border-radius:3px;background:#fff;font-size:1.15rem}fieldset{border:0;padding:0;margin-top:1.1em;min-width:0}.opcoes{display:flex;flex-wrap:wrap;gap:8px}.opcoes legend,.cores legend{float:left;width:100%}.opcoes legend+*,.cores legend+*{clear:left}.opcoes label,.cores label{position:relative;cursor:pointer}.opcoes input,.cores input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.opcoes span{display:block;padding:.5em .95em;border:2px solid var(--noite);border-radius:3px;font-weight:600;background:#fff}.opcoes :checked+span{background:var(--noite);color:#fff}.cores{display:flex;flex-wrap:wrap;gap:12px}.cores label span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid #fff}.cores :checked+span{box-shadow:0 0 0 3px var(--noite)}:is(.opcoes,.cores) :focus-visible+span{outline:3px solid var(--vivo);outline-offset:4px}.etapa .texto>.nota{font-size:.95rem;margin-top:1em}.corpo{position:relative;z-index:1;background:var(--manha)}.corpo>section{padding:clamp(72px,9vw,140px) var(--margem);scroll-margin-top:40px}.cab{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 5vw;align-items:end;margin-bottom:clamp(32px,4vw,60px)}.cab p{max-width:34em}.grade{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:start}.itens li{border-top:2px solid var(--noite)}.itens li:last-child{border-bottom:2px solid var(--noite)}.itens label{display:grid;grid-template-columns:28px 1fr auto;gap:18px;padding:20px 0;cursor:pointer;align-items:start;position:relative}.itens input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.marcador{width:28px;height:28px;border:2px solid var(--noite);border-radius:3px;transform:skew(-9deg);display:grid;place-items:center;margin-top:2px;background:#fff}.itens :checked+.marcador{background:var(--azul);border-color:var(--azul)}.itens :checked+.marcador:after{content:"";width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}.itens :focus-visible+.marcador{outline:3px solid var(--vivo);outline-offset:3px}.qual b{display:block;font-size:1.3rem;line-height:1.25}.qual span{display:block;max-width:34em}.preco{font-weight:700;font-size:1.3rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.preco small{display:block;font-weight:500;font-size:.92rem}.itens .avulso{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}aside{position:sticky;top:96px}.pilha{height:330px;perspective:1100px;display:grid;place-items:center;transform-style:preserve-3d}.placa{--h:32px;grid-area:1/1;width:230px;height:150px;position:relative;transform-style:preserve-3d;transform:translateY(70px) rotateX(58deg) rotate(-38deg) translateZ(calc(var(--n)*var(--h)*1.2 + 230px));opacity:0;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .25s}.placa.acesa{opacity:1;transform:translateY(calc(40px + var(--q,0)*8px)) rotateX(58deg) rotate(-38deg) translateZ(calc(var(--n)*var(--h)*1.2))}.placa i{position:absolute;font-style:normal;backface-visibility:visible}.placa i:nth-child(3){inset:0;background:linear-gradient(120deg,#36c2ff,#0a5cff);transform:translateZ(var(--h))}.placa i:nth-child(1){left:0;right:0;bottom:0;height:var(--h);background:#0a2fb4;color:#fff;font-weight:700;font-size:15px;line-height:var(--h);padding-left:10px;white-space:nowrap;transform-origin:bottom;transform:rotateX(-90deg)}.placa i:nth-child(2){top:0;bottom:0;left:0;width:var(--h);background:#07208a;transform-origin:left;transform:rotateY(-90deg)}.pilha:before{content:"";grid-area:1/1;width:270px;height:190px;border:2px dashed #8fb0e6;transform:translateY(calc(40px + var(--q,0)*8px)) rotateX(58deg) rotate(-38deg);transition:transform .55s}.soma{border-top:2px solid var(--noite);padding-top:16px;margin-bottom:20px}.soma strong{display:block;font:italic 800 clamp(2.4rem,4vw,3.6rem)/1.1 "Anybody Variable",sans-serif;font-stretch:122%;font-variant-numeric:tabular-nums}.corpo>.garantia{background:var(--azul);color:#fff}.garantia h2{font-size:clamp(2rem,5vw,5rem);max-width:17em}.garantia dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:clamp(40px,5vw,72px)}.garantia dt{font-weight:700;font-size:1.25rem;margin-bottom:.3em}.garantia dd{margin:0;max-width:26em}.processo ol{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(32px,4vw,60px)}.processo li{counter-increment:p;background:#d5e6ff;padding:26px 30px 34px 40px;clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%)}.processo li:nth-child(2){background:#b4d4ff}.processo li:nth-child(3){background:#8fc0ff}.processo li:nth-child(4){background:var(--sol)}.processo li:before{content:counter(p);font:italic 800 3rem/1 Anybody Variable,sans-serif;font-stretch:130%;display:block;margin-bottom:.5em}.processo b{font-size:1.25rem}.corpo>.processo{padding-bottom:clamp(40px,5vw,70px)}.sobre{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw}.sobre p{font-size:1.2rem;max-width:36em}.sobre .paises{margin-top:1.2em;font-weight:700}.corpo>.falas{background:#fff;padding-right:0}.fita{display:flex;gap:clamp(28px,4vw,64px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:4px;padding:36px var(--margem) 24px 4px;scrollbar-color:var(--azul) #dfe9f8;scrollbar-width:thin}.fita figure{flex:0 0 min(400px,80vw);scroll-snap-align:start;border-left:5px solid var(--vivo);padding-left:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.fita blockquote{margin:0;font-size:1.14rem}.fita figcaption{font-weight:700}.duvidas{display:grid;grid-template-columns:1fr 1.6fr;gap:5vw}.duvidas h2{position:sticky;top:110px;align-self:start}details{border-top:2px solid var(--noite)}details:last-child{border-bottom:2px solid var(--noite)}summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:1.18rem;display:flex;justify-content:space-between;gap:20px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.7rem;line-height:1;font-weight:500}[open]>summary:after{content:"\2013"}details p{padding:0 3em 24px 0;max-width:42em}.corpo>.leitura{padding-top:0;display:grid;grid-template-columns:1fr 1.6fr;gap:5vw}.leitura h2{font-size:clamp(1.4rem,2vw,2rem)}.leitura li{margin-bottom:.8em}.leitura a{font-weight:600;font-size:1.12rem}.corpo>.contato{background:var(--noite);color:#fff}.frase{font-size:clamp(1.45rem,2.9vw,2.6rem);line-height:1.75;font-weight:500;max-width:27em;margin-top:.9em}.frase input,.frase select{background:none;border:0;border-bottom:3px solid var(--vivo);border-radius:0;color:var(--gelo);font-weight:700;padding:0 .15em;width:9.5em;max-width:100%;line-height:1.3}.frase input[type=email]{width:12em}.frase select{width:auto;cursor:pointer}.frase option{color:var(--noite);font-size:1rem}.frase i{font-style:normal}.sem3d .abertura{background:#061048 url(../assets/img/fundo.webp) 70% 50%/cover}.sem3d :is(.previa,.leva-previa){display:none}.frase ::placeholder{color:#8fb4e8;opacity:1;font-weight:500}.frase select:invalid{color:#8fb4e8;font-weight:500}.recado{display:block;margin:1.8em 0;max-width:44em}.recado span{font-weight:700;display:block;margin-bottom:.5em}.recado textarea{width:100%;background:#101c66;border:2px solid #4c6cc4;border-radius:3px;padding:14px;resize:vertical}#formStatus{min-height:1.6em;margin-top:1em;font-weight:600;color:var(--gelo)}.direto{margin-top:1.5em;font-size:1.12rem;display:flex;flex-wrap:wrap;gap:8px 20px}.direto a{font-weight:700}footer{position:relative;z-index:1;background:#040a36;color:#cfe0ff;padding:44px var(--margem);display:grid;grid-template-columns:auto 1fr;gap:20px 5vw;align-items:center}footer img{width:170px}footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:flex-end}footer p{grid-column:1/-1;font-size:.95rem}@media(max-width:1080px){.topo nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--noite);color:#fff;flex-direction:column;align-items:flex-start;padding:10px var(--margem) 26px;font-size:1.2rem;gap:4px}.topo nav>a,.idiomas a{padding:9px 0;min-width:44px}.idiomas{font-size:1.05rem;gap:18px}.topo.aberto nav{display:flex}.topo.aberto,.topo.aberto.dia.solido{background:var(--noite);color:#fff}.topo.aberto .marca .noite{opacity:1!important}.topo.aberto .marca .dia{opacity:0!important}.abre-menu{display:block;order:3;min-height:42px}.topo{gap:12px}}@media(max-aspect-ratio:9/10),(max-width:760px){.etapa .fixo{grid-template-columns:minmax(0,1fr);padding:84px 20px 0;align-content:end;gap:20px}.com3d .etapa .fixo{padding:0;align-items:end}.com3d .etapa .texto{padding:22px 20px 26px;background:var(--noite)}.com3d .abertura .texto{background:linear-gradient(transparent,#061048 26%);padding-top:70px}.com3d :is(.dentro,.previa) .texto{background:var(--manha)}.sem3d .etapa .fixo,html:not(.com3d) .etapa .fixo{padding-bottom:48px}h1{font-size:clamp(1.95rem,8.6vw,3.4rem)}.etapa h2{font-size:clamp(1.45rem,6.4vw,2.4rem)}.etapa .texto>p{margin-top:.7em;font-size:1.02rem}.acoes,.etapa .texto>.acoes{margin-top:1.1em;gap:10px 18px}.etapa .texto>.veloz{margin-top:1em;font-size:.95rem}.passos{margin-top:.9em;gap:0;max-width:none}.passos button{padding:.42em .8em}.passos b{font-size:1.05rem}.com3d .passos button span{display:none}.com3d .passos [aria-current=step] span{display:block;font-size:.98rem;line-height:1.4}.previa .texto{max-width:none}.some-celular{display:none}.campo{margin-top:.7em}.campo span,legend{margin-bottom:.2em;font-size:.95rem}.campo input{padding:.5em .7em;font-size:1rem}fieldset{margin-top:.7em}.opcoes{gap:6px}.opcoes span{padding:.38em .65em;font-size:.95rem}.cores label span{width:36px;height:36px}.previa .botao{padding:.7em 1.1em}.cab,.grade,.sobre,.duvidas,.corpo>.leitura{grid-template-columns:minmax(0,1fr);gap:26px}.garantia dl{grid-template-columns:1fr;gap:26px}.processo ol{grid-template-columns:1fr}.processo li{padding:18px 40px;display:grid;grid-template-columns:auto 1fr;column-gap:20px}.processo li:before{grid-row:span 2;margin:0}.duvidas h2,aside{position:static}.itens label{gap:12px}.qual b,.preco{font-size:1.1rem}.pilha{height:290px}.frase{line-height:1.7}.frase input,.frase select{width:100%;display:block}.frase input[type=email]{width:100%}footer{grid-template-columns:1fr}footer nav{justify-content:flex-start}details p{padding-right:0}}@media(max-width:460px){.topo .pequeno{font-size:.85rem;padding:.6em .8em}.marca img{width:104px}}@media(max-height:820px)and (min-aspect-ratio:9/10){.previa .texto>p:not(.acoes){display:none}.previa h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}.previa .etapa .fixo,.com3d .previa .fixo{padding-top:80px;padding-bottom:16px}.campo,.previa fieldset{margin-top:.75em}.campo input{padding:.5em .8em}.opcoes span{padding:.35em .8em}.cores label span{width:38px;height:38px}.previa .texto>.acoes{margin-top:1.1em}}@media(max-height:720px)and (min-aspect-ratio:9/10){h1{font-size:clamp(2rem,3.9vw,3.4rem)}.etapa h2{font-size:clamp(1.5rem,2.6vw,2.4rem)}.etapa .fixo{padding-top:84px;padding-bottom:20px}.campo,fieldset{margin-top:.7em}.passos{margin-top:.8em}.passos button{padding:.4em .9em}.etapa .texto>.nota{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}@media(max-width:560px){.topo .longo{display:none}}@media(max-aspect-ratio:9/10),(max-width:760px){.frase i{display:none}}
+.fatos{display:flex;flex-wrap:wrap;gap:14px 36px;margin:1.5em 0 0}.fatos dt{font-size:.98rem}.fatos dd{margin:0;font-weight:700;font-size:1.3rem}.com3d .folio .projeto{height:calc(var(--alt)*1.25);margin-top:0}.com3d .folio .abertura{height:calc(var(--alt)*1.05);margin-bottom:calc(var(--alt)*.35)}.com3d .folio .ficha+.projeto{margin-top:calc(var(--alt)*.3)}.ficha{position:relative;z-index:1;background:var(--manha);color:var(--noite);pointer-events:auto;padding:clamp(56px,7vw,110px) var(--margem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}.com3d .ficha :is(a,button){pointer-events:auto}.ficha h3{font-size:1.45rem;line-height:1.2;margin-bottom:.5em}.ficha p{max-width:38em}.ficha p+h3{margin-top:1.6em}.feito{border-top:2px solid var(--noite)}.feito li{padding:.75em 0;border-bottom:1px solid var(--linha);font-weight:600}.telas{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:thin;scrollbar-color:var(--azul) #dfe9f8}.telas button{flex:0 0 auto;border:0;padding:0;background:none;cursor:zoom-in}.telas img{height:clamp(220px,30vw,400px);width:auto;max-width:none;border-radius:8px;border:1px solid var(--linha)}#ampliada{margin:auto;border:0;padding:0;background:none;max-width:96vw;max-height:94vh;overflow:visible}#ampliada::backdrop{background:#040a36eb}#ampliada img{max-width:94vw;max-height:84vh;border-radius:8px}#ampliada .fecha{display:block;margin:0 0 10px auto;background:#fff;color:var(--noite);border:0;border-radius:3px;padding:.5em 1.1em;font-weight:700;cursor:pointer}.chamada{background:var(--azul);color:#fff}.chamada p{font-size:1.2rem;margin-top:.9em;max-width:36em}.chamada .acoes{margin-top:1.6em}.corpo>.chamada h2{font-size:clamp(1.9rem,4.4vw,4.2rem);max-width:18em}.capa{position:relative;color:#fff;background:#061048;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(600px,80vh);overflow:hidden}.capa>div{padding:130px 0 60px var(--margem);align-self:center;position:relative;z-index:1}.capa h1{font-size:clamp(1.75rem,3.15vw,3.2rem);line-height:1.1}.capa .sub{margin-top:1em}.capa .quando{margin-top:1.3em;font-weight:600}.capa>img{width:100%;height:100%;object-fit:cover;clip-path:polygon(90px 0,100% 0,100% 100%,0 100%)}.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,4vw,56px)}.lista a{text-decoration:none;display:block}.lista img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:3px}.lista h2{font:700 clamp(1.3rem,1.9vw,1.7rem)/1.22 "Hanken Grotesk Variable",sans-serif;letter-spacing:-.01em;margin:.75em 0 .4em}.lista a:hover h2{text-decoration:underline;text-decoration-thickness:2px}.lista .quando{font-size:.98rem;margin-top:.7em;font-weight:600}.lista li:first-child{grid-column:1/-1}.lista li:first-child a{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}.lista li:first-child h2{font-size:clamp(1.5rem,2.7vw,2.5rem);margin-top:0}.corpo>.artigo{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,44rem);gap:clamp(32px,6vw,96px);justify-content:center;padding-top:clamp(48px,6vw,90px)}.indice{position:sticky;top:104px;align-self:start;font-size:.98rem;max-height:calc(100vh - 130px);overflow:auto}.indice b{display:block;margin-bottom:.6em}.indice a{display:block;padding:.42em 0 .42em 14px;border-left:3px solid var(--linha);text-decoration:none;line-height:1.35}.indice a:hover{text-decoration:underline}.indice [aria-current]{border-color:var(--azul);font-weight:700}.prosa{font-size:1.14rem;line-height:1.7;overflow-wrap:break-word}.prosa>*+*{margin-top:1.15em}.prosa h2{font-size:clamp(1.45rem,2.3vw,2rem);line-height:1.15;margin-top:2em;scroll-margin-top:100px}.prosa h3{font-size:1.32rem;line-height:1.25;margin-top:1.6em}.prosa a{color:var(--azul);font-weight:600}.prosa ul:not([class*=tl]) li{position:relative;padding-left:1.5em;margin-top:.6em}.prosa ul li:before{content:"";position:absolute;left:0;top:.62em;width:.62em;height:.5em;background:var(--vivo);transform:skew(-9deg)}.prosa ol{counter-reset:o}.prosa ol li{counter-increment:o;position:relative;padding-left:2em;margin-top:.6em}.prosa ol li:before{content:counter(o) ".";position:absolute;left:0;font-weight:700}.prosa .rolo{overflow-x:auto}.prosa table{width:100%;border-collapse:collapse;font-size:1.02rem;line-height:1.4}.prosa th{text-align:left;padding:.7em .8em;background:var(--noite);color:#fff}.prosa td{padding:.8em;border-bottom:1px solid var(--linha);vertical-align:top}.prosa td:first-child{font-weight:600}.prosa :is(.price-value,.price-highlight){font-weight:700;white-space:nowrap}.prosa :is(.glass-card,.callout-card,.highlight-box,.note,.roi-highlight){background:#d5e6ff;padding:1.2em 1.4em}.prosa :is(.glass-card,.callout-card,.highlight-box,.roi-highlight)>*+*{margin-top:.8em}.prosa :is(.glass-card,.callout-card,.highlight-box) h3{margin-top:0}.prosa :is(.outage-stats,.stat-grid,.stats,.roi-stats,.price-compare,.plan-tiers){display:flex;flex-wrap:wrap;gap:22px 34px}.prosa :is(.outage-stats,.stat-grid,.price-compare,.plan-tiers)>*{flex:1 1 150px}.prosa :is(.stat-number,.price,.plan-price){display:block;font:italic 800 clamp(1.7rem,3vw,2.4rem)/1.1 "Anybody Variable",sans-serif;font-stretch:118%;color:var(--azul)}.prosa :is(.stat-label,.label){display:block;font-size:1rem;line-height:1.4;margin-top:.3em}.prosa .roi-highlight{display:flex;flex-wrap:wrap;gap:20px 34px}.prosa .roi-highlight>*{flex:1 1 150px;margin:0}.prosa :is(.price-box,.plan-card){border:2px solid var(--noite);padding:1.1em 1.2em}.prosa :is(.price-box.highlight,.plan-card.featured){background:var(--azul);color:#fff;border-color:var(--azul)}.prosa :is(.price-box.highlight,.plan-card.featured) :is(.price,.plan-price){color:#fff}.prosa .plan-name{font-weight:700}.prosa .step-card{position:relative;border-top:2px solid var(--noite);padding:1.1em 0 0 3.6em}.prosa .step-card h3{margin:0 0 .3em}.prosa .step-number{position:absolute;left:0;top:.45em;font:italic 800 2.3rem/1 Anybody Variable,sans-serif;font-stretch:125%;color:var(--azul);margin:0}.prosa .timeline{display:grid;gap:14px}.prosa .timeline-item{border-left:4px solid var(--vivo);padding-left:18px;margin:0}.prosa .timeline-item>*+*{margin-top:.3em}.corpo>.mais{background:#fff}.mais h2{margin-bottom:1em}.mais .lista{grid-template-columns:repeat(3,minmax(0,1fr))}.mais .lista li:first-child{grid-column:auto}.mais .lista li:first-child a{display:block}.mais .lista :is(h3){font-size:1.2rem;line-height:1.3;margin-top:.7em}@media(max-width:900px){.capa{grid-template-columns:minmax(0,1fr);min-height:0}.capa>div{padding:100px 20px 28px;order:0}.capa>img{height:auto;aspect-ratio:1200/630;clip-path:none}.corpo>.artigo{grid-template-columns:minmax(0,1fr)}.indice{position:static;max-height:none;background:#d5e6ff;padding:16px 18px}.indice a{border-color:#9dc3f5}.lista,.mais .lista{grid-template-columns:minmax(0,1fr)}.lista li:first-child a{display:block}.lista li:first-child h2{margin-top:.6em}.ficha{grid-template-columns:minmax(0,1fr)}.prosa{font-size:1.08rem}}.projeto .texto>p{max-width:27em}.prosa div:has(>.stat,>.stat-item){display:flex;flex-wrap:wrap;gap:20px 34px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"O Que é um Dashboard e Por Que Sua Empresa Precisa de Um","description":"Descubra o que é um dashboard personalizado para empresa, como um painel de gestão visual transforma dados em decisões e por que sua empresa precisa de um. Saiba mais com a Just Fast Technologies.","inLanguage":"pt-BR","image":"https://justfast.com.br/assets/capas/o-que-e-dashboard.jpg","datePublished":"2026-09-15","dateModified":"2026-09-15","author":{"@type":"Organization","name":"Just Fast Technologies","url":"https://justfast.com.br","logo":{"@type":"ImageObject","url":"https://justfast.com.br/imagens/logo_completa_2.png"}},"publisher":{"@type":"Organization","name":"Just Fast Technologies","url":"https://justfast.com.br","logo":{"@type":"ImageObject","url":"https://justfast.com.br/imagens/logo_completa_2.png"}},"mainEntityOfPage":"https://justfast.com.br/blog/o-que-e-dashboard.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Just Fast","item":"https://justfast.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://justfast.com.br/blog.html"},{"@type":"ListItem","position":3,"name":"O Que é um Dashboard e Por Que Sua Empresa Precisa de Um","item":"https://justfast.com.br/blog/o-que-e-dashboard.html"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4EN95ZJG4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-S4EN95ZJG4');</script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="../index.html" class="navbar-logo">
-            <img src="../imagens/logo.png" alt="Just Fast Technologies logo" class="navbar-icon">
-            <img src="../imagens/sublogo.png" alt="Just Fast - Desenvolvimento web e mobile" class="navbar-text">
-        </a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="../index.html#inicio" data-pt="Início" data-en="Home" data-es="Inicio">Início</a></li>
-            <li><a href="../index.html#serviços" data-pt="Serviços" data-en="Services" data-es="Servicios">Serviços</a></li>
-            <li><a href="../portfolio.html" data-pt="Portfólio" data-en="Portfolio" data-es="Portfolio">Portfólio</a></li>
-            <li><a href="../blog.html" data-pt="Blog" data-en="Blog" data-es="Blog">Blog</a></li>
-            <li><a href="../index.html#contato" data-pt="Contato" data-en="Contact" data-es="Contacto">Contato</a></li>
-        </ul>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
-
-    <!-- Article -->
-    <article class="article-wrapper">
-
-        <!-- Header -->
-        <header class="article-header">
-            <span class="article-tag" data-pt="Dashboard" data-en="Dashboard" data-es="Dashboard">Dashboard</span>
-            <h1 data-pt="O Que é um Dashboard e Por Que Sua Empresa Precisa de Um" data-en="What Is a Dashboard and Why Does Your Business Need One" data-es="Qué Es un Dashboard y Por Qué Tu Empresa Necesita Uno">O Que é um Dashboard e Por Que Sua Empresa Precisa de Um</h1>
-            <div class="article-meta">
-                <span>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <span data-pt="15 Set 2026" data-en="Sep 15, 2026" data-es="15 Sep 2026">15 Set 2026</span>
-                </span>
-                <span>
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span data-pt="6 min de leitura" data-en="6 min read" data-es="6 min de lectura">6 min de leitura</span>
-                </span>
-            </div>
-        </header>
-        <div class="article-divider"></div>
-
-        <!-- Content -->
-        <div class="article-content">
-
-            <!-- 1. Intro -->
-            <h2 data-en="What Is a Dashboard?" data-es="Qué Es un Dashboard?">O Que é um Dashboard?</h2>
-            <p data-en="Imagine having all the critical information about your business — revenue, expenses, team performance, customer satisfaction — displayed on a single screen, updated in real time. That is exactly what a dashboard does: it is a visual management panel that transforms raw data into clear, actionable insights." data-es="Imagina tener toda la información crítica de tu negocio — ingresos, gastos, rendimiento del equipo, satisfacción del cliente — en una sola pantalla, actualizada en tiempo real. Eso es exactamente lo que hace un dashboard: es un panel de gestión visual que transforma datos crudos en información clara y accionable.">Imagine ter todas as informações críticas do seu negócio — faturamento, despesas, desempenho da equipe, satisfação dos clientes — reunidas em uma única tela, atualizadas em tempo real. É exatamente isso que um dashboard faz: ele é um painel de gestão visual que transforma dados brutos em informações claras e acionáveis.</p>
-            <p data-en="Instead of digging through multiple spreadsheets, emails, and disconnected systems, a dashboard brings everything together in one place. With charts, indicators, and smart alerts, it turns complexity into clarity — so you can make decisions based on facts, not guesswork." data-es="En lugar de buscar en múltiples hojas de cálculo, correos y sistemas desconectados, un dashboard reúne todo en un solo lugar. Con gráficos, indicadores y alertas inteligentes, convierte la complejidad en claridad — para que tomes decisiones basadas en hechos, no en suposiciones.">Em vez de vasculhar planilhas, e-mails e sistemas desconectados, um dashboard reúne tudo em um só lugar. Com gráficos, indicadores e alertas inteligentes, ele transforma complexidade em clareza — para que você tome decisões baseadas em fatos, não em suposições.</p>
-
-            <!-- 2. What a dashboard shows -->
-            <h2 data-en="What Does a Dashboard Display?" data-es="Qué Muestra un Dashboard?">O Que um Dashboard Exibe?</h2>
-            <p data-en="A well-built dashboard can display virtually any metric that matters to your business. Here are the most common elements:" data-es="Un dashboard bien construido puede mostrar prácticamente cualquier métrica importante para tu negocio. Estos son los elementos más comunes:">Um dashboard bem construído pode exibir praticamente qualquer métrica relevante para o seu negócio. Estes são os elementos mais comuns:</p>
+<header class="topo" id="topo">
+  <a class="marca" href="../" aria-label="Just Fast Technologies"><img class="noite" src="../assets/img/marca.webp" width="440" height="141" alt="Just Fast Technologies"><img class="dia" src="../assets/img/marca-escura.webp" width="440" height="141" alt=""></a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu"><a href="../portfolio.html">Projetos</a><a href="../#servicos">Serviços e preços</a><a href="../#processo">Processo</a><a href="../#faq">Dúvidas</a><a href="../blog.html">Blog</a><span class="idiomas"><a href="../blog/o-que-e-dashboard.html" hreflang="pt-BR" lang="pt-BR" aria-label="Português" data-idioma="pt" aria-current="page">PT</a><a href="../en/blog/o-que-e-dashboard.html" hreflang="en" lang="en" aria-label="English" data-idioma="en">EN</a><a href="../es/blog/o-que-e-dashboard.html" hreflang="es" lang="es" aria-label="Español" data-idioma="es">ES</a></span></nav>
+  <a class="botao sol pequeno" href="https://wa.me/5584986028006?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><span class="longo">Chamar no </span>WhatsApp</a>
+</header>
+<div class="sugere" id="sugere" hidden><span>This page is also available in English.</span> <a href="../en/blog/o-que-e-dashboard.html" data-idioma="en">Read in English</a><button type="button" aria-label="OK">×</button></div>
+<main id="conteudo"><article><header class="capa"><div><h1>O Que é um Dashboard e Por Que Sua Empresa Precisa de Um</h1><p class="quando"><time datetime="2026-09-15">15 de setembro de 2026</time>, 6 min de leitura</p></div><img src="../assets/capas/o-que-e-dashboard.jpg" width="1200" height="630" alt="" fetchpriority="high"></header>
+<div class="corpo"><section class="artigo"><nav class="indice" aria-label="Neste artigo"><b>Neste artigo</b><a href="#parte-1">O Que é um Dashboard?</a><a href="#parte-2">O Que um Dashboard Exibe?</a><a href="#parte-3">5 Benefícios de Ter um Dashboard</a><a href="#parte-4">Exemplos Reais por Setor</a><a href="#parte-5">Dashboard vs. Planilhas: Por Que Planilhas Falham em Escala</a><a href="#parte-6">O Que Envolve a Construção de um Dashboard Personalizado?</a><a href="#parte-7">Quanto Custa um Dashboard Personalizado?</a></nav><div class="prosa"><h2 id="parte-1">O Que é um Dashboard?</h2>
+            <p>Imagine ter todas as informações críticas do seu negócio — faturamento, despesas, desempenho da equipe, satisfação dos clientes — reunidas em uma única tela, atualizadas em tempo real. É exatamente isso que um dashboard faz: ele é um painel de gestão visual que transforma dados brutos em informações claras e acionáveis.</p>
+            <p>Em vez de vasculhar planilhas, e-mails e sistemas desconectados, um dashboard reúne tudo em um só lugar. Com gráficos, indicadores e alertas inteligentes, ele transforma complexidade em clareza — para que você tome decisões baseadas em fatos, não em suposições.</p>
+            <h2 id="parte-2">O Que um Dashboard Exibe?</h2>
+            <p>Um dashboard bem construído pode exibir praticamente qualquer métrica relevante para o seu negócio. Estes são os elementos mais comuns:</p>
             <ul>
-                <li data-en="KPIs (Key Performance Indicators): revenue, conversion rate, customer count, average ticket" data-es="KPIs (Indicadores Clave de Rendimiento): ingresos, tasa de conversión, cantidad de clientes, ticket promedio"><strong>KPIs (Indicadores-Chave de Desempenho):</strong> faturamento, taxa de conversão, quantidade de clientes, ticket médio</li>
-                <li data-en="Interactive charts: line, bar, pie, area, and heatmaps for trend visualization" data-es="Gráficos interactivos: líneas, barras, torta, área y mapas de calor para visualización de tendencias"><strong>Gráficos interativos:</strong> linhas, barras, pizza, área e mapas de calor para visualização de tendências</li>
-                <li data-en="Automated reports: daily, weekly, or monthly summaries generated without manual effort" data-es="Reportes automatizados: resúmenes diarios, semanales o mensuales generados sin esfuerzo manual"><strong>Relatórios automatizados:</strong> resumos diários, semanais ou mensais gerados sem esforço manual</li>
-                <li data-en="Real-time data: live information streamed from Firebase Realtime Database, Supabase, APIs, or your existing systems" data-es="Datos en tiempo real: información en vivo transmitida desde Firebase Realtime Database, Supabase, APIs o tus sistemas existentes"><strong>Dados em tempo real:</strong> informações ao vivo transmitidas do Firebase Realtime Database, Supabase, APIs ou seus sistemas existentes</li>
-                <li data-en="Smart alerts: automatic notifications when a metric goes above or below a defined threshold" data-es="Alertas inteligentes: notificaciones automáticas cuando una métrica supera o cae por debajo de un umbral definido"><strong>Alertas inteligentes:</strong> notificações automáticas quando uma métrica ultrapassa ou fica abaixo de um limite definido</li>
+                <li><strong>KPIs (Indicadores-Chave de Desempenho):</strong> faturamento, taxa de conversão, quantidade de clientes, ticket médio</li>
+                <li><strong>Gráficos interativos:</strong> linhas, barras, pizza, área e mapas de calor para visualização de tendências</li>
+                <li><strong>Relatórios automatizados:</strong> resumos diários, semanais ou mensais gerados sem esforço manual</li>
+                <li><strong>Dados em tempo real:</strong> informações ao vivo transmitidas do Firebase Realtime Database, Supabase, APIs ou seus sistemas existentes</li>
+                <li><strong>Alertas inteligentes:</strong> notificações automáticas quando uma métrica ultrapassa ou fica abaixo de um limite definido</li>
             </ul>
-
-            <!-- 3. Benefits -->
-            <h2 data-en="5 Benefits of Having a Dashboard" data-es="5 Beneficios de Tener un Dashboard">5 Benefícios de Ter um Dashboard</h2>
-
+            <h2 id="parte-3">5 Benefícios de Ter um Dashboard</h2>
             <div class="glass-card">
-                <h3 data-en="1. Faster Decision-Making" data-es="1. Toma de Decisiones Más Rápida">1. Tomada de Decisão Mais Rápida</h3>
-                <p data-en="With all data visible in one glance, you stop wasting hours gathering information and start acting on it immediately. Decisions that once took days now take minutes." data-es="Con todos los datos visibles de un vistazo, dejas de perder horas recopilando información y comienzas a actuar de inmediato. Decisiones que antes tomaban días ahora toman minutos.">Com todos os dados visíveis em um único olhar, você para de perder horas reunindo informações e começa a agir imediatamente. Decisões que antes levavam dias agora levam minutos.</p>
+                <h3>1. Tomada de Decisão Mais Rápida</h3>
+                <p>Com todos os dados visíveis em um único olhar, você para de perder horas reunindo informações e começa a agir imediatamente. Decisões que antes levavam dias agora levam minutos.</p>
             </div>
-
             <div class="glass-card">
-                <h3 data-en="2. Data Centralization" data-es="2. Centralización de Datos">2. Centralização de Dados</h3>
-                <p data-en="A dashboard connects to multiple sources — CRM, ERP, Google Analytics, payment gateways, databases — and consolidates everything into a single interface. No more switching between 10 tabs." data-es="Un dashboard se conecta a múltiples fuentes — CRM, ERP, Google Analytics, pasarelas de pago, bases de datos — y consolida todo en una sola interfaz. No más alternar entre 10 pestañas.">Um dashboard se conecta a múltiplas fontes — CRM, ERP, Google Analytics, gateways de pagamento, bancos de dados — e consolida tudo em uma única interface. Chega de alternar entre 10 abas.</p>
+                <h3>2. Centralização de Dados</h3>
+                <p>Um dashboard se conecta a múltiplas fontes — CRM, ERP, Google Analytics, gateways de pagamento, bancos de dados — e consolida tudo em uma única interface. Chega de alternar entre 10 abas.</p>
             </div>
-
             <div class="glass-card">
-                <h3 data-en="3. Team Visibility and Alignment" data-es="3. Visibilidad y Alineación del Equipo">3. Visibilidade e Alinhamento do Time</h3>
-                <p data-en="When the whole team sees the same numbers, everyone works toward the same goals. Dashboards create transparency and accountability across departments." data-es="Cuando todo el equipo ve los mismos números, todos trabajan hacia las mismas metas. Los dashboards crean transparencia y responsabilidad entre departamentos.">Quando todo o time vê os mesmos números, todos trabalham em direção aos mesmos objetivos. Dashboards criam transparência e responsabilidade entre departamentos.</p>
+                <h3>3. Visibilidade e Alinhamento do Time</h3>
+                <p>Quando todo o time vê os mesmos números, todos trabalham em direção aos mesmos objetivos. Dashboards criam transparência e responsabilidade entre departamentos.</p>
             </div>
-
             <div class="glass-card">
-                <h3 data-en="4. Error Reduction" data-es="4. Reducción de Errores">4. Redução de Erros</h3>
-                <p data-en="Manual data entry is a constant source of mistakes. Dashboards pull data directly from the source, eliminating human error from copy-paste and formula mishaps." data-es="La entrada manual de datos es una fuente constante de errores. Los dashboards extraen datos directamente de la fuente, eliminando errores humanos de copiar-pegar y fórmulas.">A entrada manual de dados é uma fonte constante de erros. Dashboards puxam dados diretamente da fonte, eliminando erros humanos de copiar-colar e fórmulas erradas.</p>
+                <h3>4. Redução de Erros</h3>
+                <p>A entrada manual de dados é uma fonte constante de erros. Dashboards puxam dados diretamente da fonte, eliminando erros humanos de copiar-colar e fórmulas erradas.</p>
             </div>
-
             <div class="glass-card">
-                <h3 data-en="5. Automated Reports" data-es="5. Reportes Automatizados">5. Relatórios Automatizados</h3>
-                <p data-en="Forget spending Friday afternoons building weekly reports. A dashboard generates them automatically and can even send them by email to your team or clients." data-es="Olvídate de pasar los viernes por la tarde creando reportes semanales. Un dashboard los genera automáticamente y puede incluso enviarlos por email a tu equipo o clientes.">Esqueça passar as sextas-feiras montando relatórios semanais. Um dashboard os gera automaticamente e pode até enviá-los por e-mail para sua equipe ou clientes.</p>
+                <h3>5. Relatórios Automatizados</h3>
+                <p>Esqueça passar as sextas-feiras montando relatórios semanais. Um dashboard os gera automaticamente e pode até enviá-los por e-mail para sua equipe ou clientes.</p>
             </div>
-
-            <!-- 4. Real examples -->
-            <h2 data-en="Real Examples by Industry" data-es="Ejemplos Reales por Industria">Exemplos Reais por Setor</h2>
-            <p data-en="Dashboards are versatile tools that adapt to any business. Here are some practical applications:" data-es="Los dashboards son herramientas versátiles que se adaptan a cualquier negocio. Aquí hay algunas aplicaciones prácticas:">Dashboards são ferramentas versáteis que se adaptam a qualquer negócio. Veja algumas aplicações práticas:</p>
+            <h2 id="parte-4">Exemplos Reais por Setor</h2>
+            <p>Dashboards são ferramentas versáteis que se adaptam a qualquer negócio. Veja algumas aplicações práticas:</p>
             <ul>
-                <li data-en="Retail: Track daily sales, best-selling products, inventory levels, and profit margins in real time. Identify which stores or channels perform best." data-es="Retail: Monitorea ventas diarias, productos más vendidos, niveles de inventario y márgenes de ganancia en tiempo real. Identifica qué tiendas o canales rinden mejor."><strong>Varejo:</strong> Acompanhe vendas diárias, produtos mais vendidos, níveis de estoque e margens de lucro em tempo real. Identifique quais lojas ou canais performam melhor.</li>
-                <li data-en="SaaS: Monitor Monthly Recurring Revenue (MRR), churn rate, Customer Acquisition Cost (CAC), and Lifetime Value (LTV). Spot trends before they become problems." data-es="SaaS: Monitorea Ingresos Recurrentes Mensuales (MRR), tasa de churn, Costo de Adquisición de Clientes (CAC) y Valor de Vida del Cliente (LTV). Detecta tendencias antes de que se conviertan en problemas."><strong>SaaS:</strong> Monitore Receita Recorrente Mensal (MRR), taxa de churn, Custo de Aquisição de Clientes (CAC) e Lifetime Value (LTV). Detecte tendências antes que virem problemas.</li>
-                <li data-en="Logistics: Visualize delivery routes, on-time rates, fleet utilization, and cost per delivery. Optimize operations with geographic heatmaps." data-es="Logística: Visualiza rutas de entrega, tasas de puntualidad, utilización de flota y costo por entrega. Optimiza operaciones con mapas de calor geográficos."><strong>Logística:</strong> Visualize rotas de entrega, taxas de pontualidade, utilização de frota e custo por entrega. Otimize operações com mapas de calor geográficos.</li>
-                <li data-en="Marketing: Track leads generated, cost per lead, conversion rates by channel, ROI of campaigns, and social media engagement metrics." data-es="Marketing: Monitorea leads generados, costo por lead, tasas de conversión por canal, ROI de campañas y métricas de engagement en redes sociales."><strong>Marketing:</strong> Acompanhe leads gerados, custo por lead, taxas de conversão por canal, ROI de campanhas e métricas de engajamento em redes sociais.</li>
+                <li><strong>Varejo:</strong> Acompanhe vendas diárias, produtos mais vendidos, níveis de estoque e margens de lucro em tempo real. Identifique quais lojas ou canais performam melhor.</li>
+                <li><strong>SaaS:</strong> Monitore Receita Recorrente Mensal (MRR), taxa de churn, Custo de Aquisição de Clientes (CAC) e Lifetime Value (LTV). Detecte tendências antes que virem problemas.</li>
+                <li><strong>Logística:</strong> Visualize rotas de entrega, taxas de pontualidade, utilização de frota e custo por entrega. Otimize operações com mapas de calor geográficos.</li>
+                <li><strong>Marketing:</strong> Acompanhe leads gerados, custo por lead, taxas de conversão por canal, ROI de campanhas e métricas de engajamento em redes sociais.</li>
             </ul>
-
-            <!-- 5. Dashboard vs Spreadsheets -->
-            <h2 data-en="Dashboard vs. Spreadsheets: Why Spreadsheets Fail at Scale" data-es="Dashboard vs. Hojas de Cálculo: Por Qué las Hojas Fallan a Gran Escala">Dashboard vs. Planilhas: Por Que Planilhas Falham em Escala</h2>
-            <p data-en="Spreadsheets are great for small tasks, but they quickly become a liability as your business grows. Here's a direct comparison:" data-es="Las hojas de cálculo son geniales para tareas pequeñas, pero rápidamente se convierten en un problema cuando tu negocio crece. Aquí una comparación directa:">Planilhas são ótimas para tarefas pequenas, mas rapidamente se tornam um problema conforme seu negócio cresce. Veja a comparação direta:</p>
-
-            <div class="comparison-wrapper">
+            <h2 id="parte-5">Dashboard vs. Planilhas: Por Que Planilhas Falham em Escala</h2>
+            <p>Planilhas são ótimas para tarefas pequenas, mas rapidamente se tornam um problema conforme seu negócio cresce. Veja a comparação direta:</p>
+            <div class="rolo">
                 <table class="comparison-table">
                     <thead>
                         <tr>
-                            <th data-en="Criteria" data-es="Criterio">Critério</th>
-                            <th data-en="Spreadsheets" data-es="Hojas de Cálculo">Planilhas</th>
+                            <th>Critério</th>
+                            <th>Planilhas</th>
                             <th>Dashboard</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td data-en="Data update" data-es="Actualización de datos">Atualização de dados</td>
-                            <td data-en="Manual, error-prone" data-es="Manual, propensa a errores">Manual, sujeita a erros</td>
-                            <td data-en="Automatic, real-time" data-es="Automática, en tiempo real">Automática, em tempo real</td>
+                            <td>Atualização de dados</td>
+                            <td>Manual, sujeita a erros</td>
+                            <td>Automática, em tempo real</td>
                         </tr>
                         <tr>
-                            <td data-en="Visualization" data-es="Visualización">Visualização</td>
-                            <td data-en="Basic, static charts" data-es="Gráficos básicos y estáticos">Gráficos básicos e estáticos</td>
-                            <td data-en="Interactive, dynamic charts" data-es="Gráficos interactivos y dinámicos">Gráficos interativos e dinâmicos</td>
+                            <td>Visualização</td>
+                            <td>Gráficos básicos e estáticos</td>
+                            <td>Gráficos interativos e dinâmicos</td>
                         </tr>
                         <tr>
-                            <td data-en="Access control" data-es="Control de acceso">Controle de acesso</td>
-                            <td data-en="Limited or none" data-es="Limitado o inexistente">Limitado ou inexistente</td>
-                            <td data-en="Roles and permissions per user" data-es="Roles y permisos por usuario">Papéis e permissões por usuário</td>
+                            <td>Controle de acesso</td>
+                            <td>Limitado ou inexistente</td>
+                            <td>Papéis e permissões por usuário</td>
                         </tr>
                         <tr>
-                            <td data-en="Scalability" data-es="Escalabilidad">Escalabilidade</td>
-                            <td data-en="Slows with large data" data-es="Se ralentiza con grandes datos">Fica lenta com muitos dados</td>
-                            <td data-en="Handles millions of records" data-es="Maneja millones de registros">Suporta milhões de registros</td>
+                            <td>Escalabilidade</td>
+                            <td>Fica lenta com muitos dados</td>
+                            <td>Suporta milhões de registros</td>
                         </tr>
                         <tr>
-                            <td data-en="Collaboration" data-es="Colaboración">Colaboração</td>
-                            <td data-en="Version conflicts" data-es="Conflictos de versiones">Conflitos de versão</td>
-                            <td data-en="Simultaneous access, one truth" data-es="Acceso simultáneo, una sola verdad">Acesso simultâneo, uma única verdade</td>
+                            <td>Colaboração</td>
+                            <td>Conflitos de versão</td>
+                            <td>Acesso simultâneo, uma única verdade</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-
-            <!-- 6. What goes into building one -->
-            <h2 data-en="What Goes Into Building a Custom Dashboard?" data-es="Qué Implica Construir un Dashboard Personalizado?">O Que Envolve a Construção de um Dashboard Personalizado?</h2>
-            <p data-en="Creating a professional dashboard is not just about pretty charts. It involves a complete cycle of planning, development, and deployment:" data-es="Crear un dashboard profesional no se trata solo de gráficos bonitos. Implica un ciclo completo de planificación, desarrollo e implementación:">Criar um dashboard profissional não é apenas sobre gráficos bonitos. Envolve um ciclo completo de planejamento, desenvolvimento e implantação:</p>
+            <h2 id="parte-6">O Que Envolve a Construção de um Dashboard Personalizado?</h2>
+            <p>Criar um dashboard profissional não é apenas sobre gráficos bonitos. Envolve um ciclo completo de planejamento, desenvolvimento e implantação:</p>
             <ul>
-                <li data-en="Data source mapping: Identifying where your data lives — databases, APIs, SaaS tools, spreadsheets — and how to connect to each one securely." data-es="Mapeo de fuentes de datos: Identificar dónde viven tus datos — bases de datos, APIs, herramientas SaaS, hojas de cálculo — y cómo conectarse a cada una de forma segura."><strong>Mapeamento de fontes de dados:</strong> Identificar onde seus dados vivem — bancos de dados, APIs, ferramentas SaaS, planilhas — e como se conectar a cada um com segurança.</li>
-                <li data-en="API integrations: Building connections with your existing tools (CRM, ERP, payment gateways, analytics) so data flows automatically." data-es="Integraciones API: Construir conexiones con tus herramientas existentes (CRM, ERP, pasarelas de pago, analytics) para que los datos fluyan automáticamente."><strong>Integrações via API:</strong> Construir conexões com suas ferramentas existentes (CRM, ERP, gateways de pagamento, analytics) para que os dados fluam automaticamente.</li>
-                <li data-en="User roles and permissions: Defining who can see what — an intern shouldn't have the same view as the CEO." data-es="Roles y permisos de usuario: Definir quién puede ver qué — un practicante no debería tener la misma vista que el CEO."><strong>Papéis e permissões de usuário:</strong> Definir quem pode ver o quê — um estagiário não deveria ter a mesma visão que o CEO.</li>
-                <li data-en="Responsive design with Flutter Web: Built with Flutter, the dashboard works perfectly on desktops, tablets, and smartphones from a single codebase, so your team can check data from anywhere." data-es="Diseño responsivo con Flutter Web: Construido con Flutter, el dashboard funciona perfectamente en computadoras, tablets y smartphones desde un solo código fuente, para que tu equipo pueda consultar datos desde cualquier lugar."><strong>Design responsivo com Flutter Web:</strong> Construído com Flutter, o dashboard funciona perfeitamente em desktops, tablets e smartphones a partir de um único código-fonte, para que sua equipe consulte dados de qualquer lugar.</li>
-                <li data-en="Export features: Ability to export charts and reports to PDF, Excel, or share via link with stakeholders." data-es="Funciones de exportación: Capacidad de exportar gráficos y reportes a PDF, Excel o compartir por enlace con stakeholders."><strong>Funcionalidades de exportação:</strong> Capacidade de exportar gráficos e relatórios para PDF, Excel ou compartilhar via link com stakeholders.</li>
+                <li><strong>Mapeamento de fontes de dados:</strong> Identificar onde seus dados vivem — bancos de dados, APIs, ferramentas SaaS, planilhas — e como se conectar a cada um com segurança.</li>
+                <li><strong>Integrações via API:</strong> Construir conexões com suas ferramentas existentes (CRM, ERP, gateways de pagamento, analytics) para que os dados fluam automaticamente.</li>
+                <li><strong>Papéis e permissões de usuário:</strong> Definir quem pode ver o quê — um estagiário não deveria ter a mesma visão que o CEO.</li>
+                <li><strong>Design responsivo com Flutter Web:</strong> Construído com Flutter, o dashboard funciona perfeitamente em desktops, tablets e smartphones a partir de um único código-fonte, para que sua equipe consulte dados de qualquer lugar.</li>
+                <li><strong>Funcionalidades de exportação:</strong> Capacidade de exportar gráficos e relatórios para PDF, Excel ou compartilhar via link com stakeholders.</li>
             </ul>
-
-            <!-- 7. How much -->
-            <h2 data-en="How Much Does a Custom Dashboard Cost?" data-es="Cuánto Cuesta un Dashboard Personalizado?">Quanto Custa um Dashboard Personalizado?</h2>
-            <p data-en="The investment varies depending on complexity, number of data sources, and features. Ready-made tools charge monthly per user and still require customization. A custom dashboard built with Flutter Web and Firebase offers full control, real-time data, and no per-user licensing fees." data-es="La inversión varía según la complejidad, cantidad de fuentes de datos y funcionalidades. Las herramientas listas cobran mensualmente por usuario y aún requieren personalización. Un dashboard personalizado construido con Flutter Web y Firebase ofrece control total, datos en tiempo real y sin tarifas de licencia por usuario.">O investimento varia conforme a complexidade, quantidade de fontes de dados e funcionalidades. Ferramentas prontas cobram mensalmente por usuário e ainda exigem customização. Um dashboard personalizado construído com Flutter Web e Firebase oferece controle total, dados em tempo real e sem taxas de licença por usuário.</p>
-            <p data-en="At Just Fast Technologies, custom dashboard projects start at $1,400. Built with Flutter Web and Firebase (or Supabase), the package includes the complete cycle: data mapping, responsive interface development with Flutter, real-time database integration, API connections, and deployment. The exact budget depends on your specific needs — and we always provide a detailed proposal before starting." data-es="En Just Fast Technologies, los proyectos de dashboard personalizado comienzan desde $1,400. Construidos con Flutter Web y Firebase (o Supabase), el paquete incluye el ciclo completo: mapeo de datos, desarrollo de interfaz responsiva con Flutter, integración con base de datos en tiempo real, conexiones API e implementación. El presupuesto exacto depende de tus necesidades específicas — y siempre proporcionamos una propuesta detallada antes de comenzar.">Na <strong>Just Fast Technologies</strong>, projetos de dashboard personalizado começam a partir de <strong>R$3.000</strong>. Construídos com Flutter Web e Firebase (ou Supabase), o pacote inclui o ciclo completo: mapeamento de dados, desenvolvimento da interface responsiva com Flutter, integração com banco de dados em tempo real, conexões via API e implantação. O orçamento exato depende das suas necessidades específicas — e sempre fornecemos uma proposta detalhada antes de começar.</p>
-
-            <!-- 8. CTA -->
-            <div class="cta-section">
-                <div class="cta-card">
-                    <h2 data-en="Want a Custom Dashboard for Your Business?" data-es="Quieres un Dashboard a Medida para Tu Negocio?">Quer um Dashboard Sob Medida para Seu Negócio?</h2>
-                    <p data-en="Tell us about your needs and get a free, no-obligation quote. We build dashboards with Flutter Web and Firebase that turn your data into competitive advantage." data-es="Cuéntanos sobre tus necesidades y recibe un presupuesto gratuito y sin compromiso. Construimos dashboards con Flutter Web y Firebase que convierten tus datos en ventaja competitiva.">Conte-nos sobre suas necessidades e receba um orçamento gratuito e sem compromisso. Construímos dashboards com Flutter Web e Firebase que transformam seus dados em vantagem competitiva.</p>
-                    <a href="../index.html#contato" class="cta-btn" data-en="Request a Free Quote" data-es="Solicitar Presupuesto Gratis">Solicitar Orçamento Grátis</a>
-                </div>
-            </div>
-
-        </div>
-    </article>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <img src="../imagens/logo_completa_2.png" alt="Just Fast Technologies" loading="lazy" width="200" height="60">
-        <ul class="footer-links">
-            <li><a href="../index.html#inicio" data-pt="Início" data-en="Home" data-es="Inicio">Início</a></li>
-            <li><a href="../index.html#serviços" data-pt="Serviços" data-en="Services" data-es="Servicios">Serviços</a></li>
-            <li><a href="../portfolio.html" data-pt="Portfólio" data-en="Portfolio" data-es="Portfolio">Portfólio</a></li>
-            <li><a href="../blog.html" data-pt="Blog" data-en="Blog" data-es="Blog">Blog</a></li>
-            <li><a href="../index.html#contato" data-pt="Contato" data-en="Contact" data-es="Contacto">Contato</a></li>
-        </ul>
-        <p data-pt="&copy; 2026 Just Fast Technologies. Todos os direitos reservados." data-en="&copy; 2026 Just Fast Technologies. All rights reserved." data-es="&copy; 2026 Just Fast Technologies. Todos los derechos reservados.">&copy; 2026 Just Fast Technologies. Todos os direitos reservados.</p>
-    </footer>
-
-    <script>
-        // ===== MENU MOBILE =====
-        (function() {
-            var toggle = document.getElementById('menuToggle');
-            var navLinks = document.getElementById('navLinks');
-            toggle.addEventListener('click', function() {
-                toggle.classList.toggle('active');
-                navLinks.classList.toggle('active');
-            });
-            navLinks.querySelectorAll('a').forEach(function(link) {
-                link.addEventListener('click', function() {
-                    toggle.classList.remove('active');
-                    navLinks.classList.remove('active');
-                });
-            });
-        })();
-
-        // ===== APPLY LANGUAGE =====
-        (function applyLang() {
-            var saved = localStorage.getItem('jf-lang');
-            var lang;
-            if (saved) {
-                lang = saved;
-            } else {
-                var browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-                if (browserLang.startsWith('pt')) lang = 'pt';
-                else if (browserLang.startsWith('es')) lang = 'es';
-                else lang = 'en';
-            }
-
-            var htmlLangs = { pt: 'pt-BR', en: 'en', es: 'es' };
-            document.documentElement.lang = htmlLangs[lang] || 'en';
-
-            document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
-                var text = el.getAttribute('data-' + lang);
-                if (text) el.innerHTML = text;
-            });
-        })();
-    </script>
-
+            <h2 id="parte-7">Quanto Custa um Dashboard Personalizado?</h2>
+            <p>O investimento varia conforme a complexidade, quantidade de fontes de dados e funcionalidades. Ferramentas prontas cobram mensalmente por usuário e ainda exigem customização. Um dashboard personalizado construído com Flutter Web e Firebase oferece controle total, dados em tempo real e sem taxas de licença por usuário.</p>
+            <p>Na <strong>Just Fast Technologies</strong>, projetos de dashboard personalizado começam a partir de <strong>R$3.000</strong>. Construídos com Flutter Web e Firebase (ou Supabase), o pacote inclui o ciclo completo: mapeamento de dados, desenvolvimento da interface responsiva com Flutter, integração com banco de dados em tempo real, conexões via API e implantação. O orçamento exato depende das suas necessidades específicas — e sempre fornecemos uma proposta detalhada antes de começar.</p></div></section>
+<section class="chamada"><h2>Quer um Dashboard Sob Medida para Seu Negócio?</h2><p>Conte-nos sobre suas necessidades e receba um orçamento gratuito e sem compromisso. Construímos dashboards com Flutter Web e Firebase que transformam seus dados em vantagem competitiva.</p><p class="acoes"><a class="botao sol" href="../#contato">Solicitar Orçamento Grátis</a><a class="botao vazado" href="https://wa.me/5584986028006?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chamar no WhatsApp</a></p></section>
+<section class="mais"><h2>Leia também</h2><ul class="lista"><li><a href="ia-geracao-conteudo.html"><img src="../assets/capas/ia-geracao-conteudo.jpg" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><h3>Como a IA Pode Gerar Conteúdo para Seu Negócio</h3></div></a></li><li><a href="ecommerce-sob-medida-vs-shopify.html"><img src="../assets/capas/ecommerce-sob-medida-vs-shopify.jpg" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><h3>E-commerce Sob Medida vs Shopify: Quando Vale a Pena</h3></div></a></li><li><a href="agentes-de-ia-para-empresas.html"><img src="../assets/capas/agentes-de-ia-para-empresas.jpg" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><h3>Agentes de IA: Como Pequenas Empresas Estão Automatizando Tarefas em 2026</h3></div></a></li></ul></section></div></article></main>
+<footer><img src="../assets/img/marca.webp" width="440" height="141" alt="Just Fast Technologies" loading="lazy"><nav><a href="../portfolio.html">Projetos</a><a href="../#servicos">Serviços e preços</a><a href="../#processo">Processo</a><a href="../#faq">Dúvidas</a><a href="../blog.html">Blog</a><a href="../portfolio.html">Ver o portfólio completo</a></nav><p>© 2026 Just Fast Technologies. Todos os direitos reservados.</p></footer>
+<script type="application/json" id="dados">{"tipo":"artigo","cod":"pt","base":"../"}</script>
+<script type="module" src="../assets/pagina.js?v=22bff7ef"></script>
 </body>
 </html>

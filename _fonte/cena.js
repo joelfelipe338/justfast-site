@@ -204,7 +204,7 @@ export function iniciaCena(canvas, op) {
   riscos.frustumCulled = false; cena.add(riscos); const mR = new THREE.Matrix4();
 
   /* ---------- rolagem -> estação ---------- */
-  const blocos = [...document.querySelectorAll('[data-etapa]')]; let faixas = [], fim = 0;
+  const blocos = [...document.querySelectorAll('[data-etapa]')]; const ordem = blocos.map((b, i) => +(b.dataset.etapa || i)); let faixas = [], fim = 0;
   function mede() {
     const w = innerWidth, h = canvas.clientHeight || innerHeight; dpr = Math.max(piso, Math.min(dpr, Math.sqrt(7e6 / (w * h))));
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -214,9 +214,9 @@ export function iniciaCena(canvas, op) {
   function posicao(y) {
     for (let i = 0; i < faixas.length; i++) {
       const [a, b] = faixas[i];
-      if (y <= b) { if (y >= a) return [i, b > a ? (y - a) / (b - a) : 0]; const ant = faixas[i - 1]; if (!ant) return [0, 0]; return [i - 1 + (y - ant[1]) / Math.max(1, a - ant[1]), 1]; }
+      if (y <= b) { if (y >= a) return [ordem[i], b > a ? (y - a) / (b - a) : 0]; const ant = faixas[i - 1]; if (!ant) return [ordem[0], 0]; return [lerp(ordem[i - 1], ordem[i], (y - ant[1]) / Math.max(1, a - ant[1])), 1]; }
     }
-    return [faixas.length - 1, 1];
+    return [ordem.at(-1), 1];
   }
 
   /* ---------- interação ---------- */
@@ -229,7 +229,7 @@ export function iniciaCena(canvas, op) {
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { arr = null; canvas.classList.remove('girando'); });
 
   /* ---------- quadro ---------- */
-  let Sx = 0, Lx = 0, vel = 0, tempo = 0, abertura = calmo ? 1 : 0; const c1 = COR('#fff'), tmp = V(0, 0, 0);
+  let Sx = ordem[0], Lx = 0, vel = 0, tempo = 0, abertura = calmo ? 1 : 0; const c1 = COR('#fff'), tmp = V(0, 0, 0);
   const sai = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 4);
   // enquadramento por estação: [largura que precisa caber no celular, distância no desktop, altura do objeto]
   const QUADRO = [[4.7, 8.6, 1.95], [4.9, 8.4, 1.85], [4.7, 7.6, 1.75], [5.3, 8.6, 1.95], [3.1, 7.4, 1.8], [3.9, 7.0, 1.75]];
@@ -239,9 +239,9 @@ export function iniciaCena(canvas, op) {
     const i = Math.min(5, Math.floor(S)), f = S - i, s = f * f * f * (f * (f * 6 - 15) + 10), j = Math.min(5, i + 1);
     const X = (k) => Math.min(k, 4) * PASSO, q = (n) => lerp(QUADRO[i][n], QUADRO[j][n], s), a = cam.aspect, alto = estreita.matches;
     const tan = Math.tan((18 * Math.PI) / 180);
-    const dist = alto ? Math.max(9.6, q(0) / (2 * tan * a)) : Math.max(q(1), (q(0) * 1.1) / (2 * tan * a) / 0.56);
+    const dist = api.centro ? api.centro : alto ? Math.max(9.6, q(0) / (2 * tan * a)) : Math.max(q(1), (q(0) * 1.1) / (2 * tan * a) / 0.56);
     const voo = Math.sin(s * Math.PI) * (i === 4 ? 0 : 1);
-    const desl = alto ? 0 : dist * tan * a * 0.38;
+    const desl = alto || api.centro ? 0 : dist * tan * a * 0.38;
     px += (mx - px) * Math.min(1, dt * 3); py += (my - py) * Math.min(1, dt * 3);
     const cx = lerp(X(i), X(j), s) - desl, d = dist + voo * 2.2;
     const altura = q(2);
@@ -280,7 +280,7 @@ export function iniciaCena(canvas, op) {
       orb(ang, estrela.position); estrela.material.rotation = tempo * 0.12; estrela.scale.setScalar(1.35 + Math.sin(tempo * 2.3) * 0.1 + (1 - ab) * 1.1);
       rastro.forEach((r, n) => { r.visible = !calmo; orb(ang - (n + 1) * 0.035 * (ab < 1 ? 1.8 : 1), r.position); });
     }
-    [p1, p2, p3].forEach((g, n) => { const k = n + 1; if (!est[k].visible) return; const lado = S - k;
+    [p1, p2, p3].forEach((g, n) => { const k = n + 1; if (!est[k].visible) return; const lado = S - k; est[k].rotation.y = gx * clamp(1 - Math.abs(lado) * 2, 0, 1);
       g.forEach((o, m) => { const c = o.userData.casa, e = clamp(sobe(k) * (1 + g.length * 0.12) - m * 0.12, 0, 1); o.position.set(c.x, 1.85 + c.y + balanco(m + k) - (1 - e * e * (3 - 2 * e)) * 4.4, c.z); o.rotation.y = o.userData.ry + lado * 0.8 + px * 0.22; o.rotation.x = (1 - e) * -0.5; }); });
 
     if (est[4].visible) {
@@ -329,10 +329,10 @@ export function iniciaCena(canvas, op) {
   new ResizeObserver(() => mede()).observe(document.querySelector('main'));
 
   const api = {
-    foco: -1, viu: false,
+    foco: -1, viu: false, centro: 0,
     atualiza(comRabisco) { pintaTudo(); pop = 1; if (comRabisco) { giro = 1; kApp = 0; alvoK = 1; } },
     rabisco(liga) { alvoK = liga ? 0 : 1; },
-    irPara(n) { const [a, b] = faixas[4]; scrollTo({ top: a + (b - a) * (0.12 + ((n + 0.5) / 4) * 0.88), behavior: calmo ? 'auto' : 'smooth' }); },
+    irPara(n) { const [a, b] = faixas[ordem.indexOf(4)]; scrollTo({ top: a + (b - a) * (0.12 + ((n + 0.5) / 4) * 0.88), behavior: calmo ? 'auto' : 'smooth' }); },
     economiza(v) { economia = v; },
     teste(S, L, t, k = 1) { viva = false; cancelAnimationFrame(rodando); if (canvas.dataset.pronta !== innerWidth + 'x' + innerHeight) { mede(); canvas.dataset.pronta = innerWidth + 'x' + innerHeight; } tempo = t ?? 8; tFim = 2.6; abertura = 1; if (S >= 5) { api.viu = true; kApp = k; alvoK = 1; } pinta(S, L, 0.0001); },
     gira(v) { gx = v; vx = 0; for (let i = 0; i < 180; i++) pinta(5, 0.5, 1 / 60); return +gx.toFixed(3); },

@@ -28,64 +28,24 @@
 
 ## Como Criar um Novo Post no Blog
 
-### 1. Criar o arquivo HTML
+As páginas do blog são **geradas**. Não edite `blog.html`, `blog/`, `en/`, `es/` nem `sitemap.xml` à mão.
 
-Copie um post existente (ex: `blog/quanto-custa-criar-site.html`) e salve com novo nome:
-- Use nome descritivo: `blog/nome-do-tema.html`
-- Sem acentos, sem espaços, tudo minúsculo, separado por hífen
-
-### 2. Editar o conteúdo
-
-No arquivo copiado, altere:
-- `<title>` — Título do post (máx 60 caracteres)
-- `<meta name="description">` — Resumo (máx 160 caracteres)
-- `<meta name="keywords">` — Palavras-chave separadas por vírgula
-- `<link rel="canonical">` — URL completa do novo post
-- Tags `hreflang` — Atualizar URLs
-- Open Graph (`og:title`, `og:description`, `og:url`) — Atualizar
-- Twitter Card — Atualizar título e descrição
-- JSON-LD (structured data) — Atualizar headline, description, URL, datas
-- Conteúdo do `<article>` — Escrever em PT, EN e ES usando `data-pt`, `data-en`, `data-es`
-- Data de publicação
-
-### 3. Adicionar card no blog.html
-
-Abrir `blog.html` e adicionar um novo `<a class="blog-card">` dentro de `.blog-grid`:
-
-```html
-<a href="blog/nome-do-tema.html" class="blog-card">
-    <span class="blog-card-tag" data-pt="Categoria" data-en="Category" data-es="Categoría">Category</span>
-    <h2 data-pt="Título em PT" data-en="Title in EN" data-es="Título en ES">Title in EN</h2>
-    <p data-pt="Descrição PT" data-en="Description EN" data-es="Descripción ES">Description EN</p>
-    <div class="blog-card-footer">
-        <span class="blog-card-date">DD Mês AAAA</span>
-        <span class="blog-card-read" data-pt="Ler artigo →" data-en="Read article →" data-es="Leer artículo →">Read article →</span>
-    </div>
-</a>
-```
-
-### 4. Adicionar no sitemap.xml
-
-Adicionar antes do `</urlset>`:
-
-```xml
-<url>
-    <loc>https://justfast.com.br/blog/nome-do-tema.html</loc>
-    <lastmod>AAAA-MM-DD</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-</url>
-```
-
-### 5. Publicar
+1. Copie um post de `_fonte/blog/` (ex: `quanto-custa-criar-site.html`) com o novo nome: minúsculas, sem acento, separado por hífen.
+2. Escreva o conteúdo dentro do `<article>`, com `data-pt`, `data-en` e `data-es` em cada texto. Troque também o `<title>` e a `<meta name="description">`.
+3. Acrescente o post em `_fonte/blog/posts.json` (slug, data, tag e descrição nos três idiomas).
+4. Opcional: salve a capa em `assets/capas/nome-do-post.jpg` (1200x630). Sem ela, entra a capa padrão.
+5. Gere e publique:
 
 ```bash
-git add blog/nome-do-tema.html blog.html sitemap.xml
+cd _fonte && npm install && npm run gerar && cd ..
+git add -A blog.html blog en es assets sitemap.xml _fonte
 git commit -m "Adiciona post: Nome do Tema"
 git push origin main
 ```
 
-### 6. Solicitar indexação
+A lista do blog, as três versões de idioma, os dados para o Google e o sitemap saem sozinhos.
+
+### Solicitar indexação
 
 - Ir no Google Search Console
 - Colar a URL do novo post na barra "Inspeção de URL"
@@ -162,9 +122,9 @@ Para o tipo de serviço aparecer nos emails recebidos:
 
 ---
 
-## Home em 3D (desde 26/12/2026)
+## Site em 3D (desde 26/12/2026)
 
-A home é gerada. **Não edite `index.html`, `en/index.html` e `es/index.html` à mão**: a próxima geração apaga a mudança.
+As páginas são geradas. **Não edite os `.html` à mão**: a próxima geração apaga a mudança.
 
 | O que mudar | Arquivo |
 |-------------|---------|
@@ -174,6 +134,8 @@ A home é gerada. **Não edite `index.html`, `en/index.html` e `es/index.html` �
 | Cores e layout | `_fonte/estilo.css` |
 | Cena 3D | `_fonte/cena.js` |
 | Telas do app de prévia | `_fonte/telas.js` |
+| Portfólio e textos do blog | `_fonte/textos-paginas.mjs` |
+| Layout do portfólio e do blog | `_fonte/paginas.css` |
 
 Para gerar de novo (precisa do Node 20.11 ou mais novo):
 
@@ -183,4 +145,4 @@ npm install
 npm run gerar
 ```
 
-O blog e o portfólio continuam sendo editados direto no HTML. O 3D não abre com dois cliques no arquivo; para ver no computador, rode `npx serve` na pasta do site.
+O 3D não abre com dois cliques no arquivo; para ver no computador, rode `npx serve` na pasta do site.

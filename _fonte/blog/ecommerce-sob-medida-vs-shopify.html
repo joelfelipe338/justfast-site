@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Sob Medida vs Shopify: Quando Vale a Pena | Just Fast Technologies</title>
+    <meta name="description" content="E-commerce personalizado vs Shopify: descubra quando vale a pena investir em uma loja virtual sob medida e quando usar plataformas como Shopify e Nuvemshop.">
+    <meta name="keywords" content="e-commerce personalizado, shopify, nuvemshop, loja virtual, e-commerce sob medida, loja virtual personalizada">
+    <link rel="canonical" href="https://justfast.com.br/blog/ecommerce-sob-medida-vs-shopify.html">
+    <meta property="og:title" content="E-commerce Sob Medida vs Shopify: Quando Vale a Pena | Just Fast Technologies">
+    <meta property="og:description" content="Descubra quando vale a pena investir em um e-commerce personalizado vs plataformas como Shopify e Nuvemshop.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://justfast.com.br/blog/ecommerce-sob-medida-vs-shopify.html">
+    <link rel="icon" type="image/png" sizes="32x32" href="../imagens/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../imagens/favicon_192.png">
+    <link rel="apple-touch-icon" href="../imagens/favicon_192.png">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #111128;
+            color: #e8e8f0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(17, 17, 40, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(33, 150, 243, 0.08);
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .navbar-logo .navbar-icon {
+            height: 38px;
+        }
+        .navbar-logo .navbar-text {
+            height: 18px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #b8b8cc;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2196F3, #64B5F6, #2196F3, transparent);
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: width 0.4s ease;
+        }
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 12px rgba(33, 150, 243, 0.6);
+        }
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        .nav-links a:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== MENU TOGGLE ===== */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #b8b8cc;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== ARTICLE WRAPPER ===== */
+        .article-wrapper { max-width: 820px; margin: 0 auto; padding: 100px 40px 60px; }
+
+        /* ===== ARTICLE HEADER ===== */
+        .article-header { margin-bottom: 48px; }
+        .article-tag {
+            display: inline-block;
+            background: rgba(33, 150, 243, 0.15);
+            color: #64B5F6;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .article-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #e8e8f0 0%, #64B5F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #7a7a90;
+            font-size: 14px;
+        }
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .article-meta svg {
+            width: 16px;
+            height: 16px;
+            stroke: #64B5F6;
+            fill: none;
+            stroke-width: 2;
+        }
+        .article-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #2196F3, #64B5F6);
+            border-radius: 2px;
+            margin: 40px 0;
+        }
+
+        /* ===== ARTICLE CONTENT ===== */
+        .article-content h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 48px 0 20px;
+            color: #e8e8f0;
+            position: relative;
+            padding-left: 16px;
+        }
+        .article-content h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 3px;
+            background: linear-gradient(180deg, #2196F3, #64B5F6);
+            border-radius: 2px;
+        }
+        .article-content h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 32px 0 14px;
+            color: #c0c0d8;
+        }
+        .article-content p {
+            color: #c0c0d0;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .article-content ul, .article-content ol {
+            color: #c0c0d0;
+            font-size: 16px;
+            margin: 0 0 20px 24px;
+            line-height: 1.8;
+        }
+        .article-content li {
+            margin-bottom: 8px;
+        }
+        .article-content strong {
+            color: #e8e8f0;
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: rgba(26, 26, 58, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 181, 246, 0.12);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 32px 0;
+        }
+
+        /* ===== COMPARISON TABLE ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 32px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 181, 246, 0.12);
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        .comparison-table thead {
+            background: rgba(33, 150, 243, 0.12);
+        }
+        .comparison-table th {
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #64B5F6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(100, 181, 246, 0.15);
+        }
+        .comparison-table td {
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            color: #d0d0e0;
+            border-bottom: 1px solid rgba(100, 181, 246, 0.06);
+        }
+        .comparison-table tbody tr:hover {
+            background: rgba(33, 150, 243, 0.05);
+        }
+        .comparison-table .highlight {
+            color: #64B5F6;
+            font-weight: 600;
+        }
+
+        /* ===== CTA ===== */
+        .cta-card {
+            text-align: center;
+            margin: 48px 0;
+            padding: 40px 32px;
+        }
+        .cta-card h2 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 16px;
+            padding-left: 0;
+        }
+        .cta-card h2::before {
+            display: none;
+        }
+        .cta-card p {
+            color: #b0b0d0;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2196F3, #64B5F6);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(33, 150, 243, 0.45);
+        }
+
+        /* ===== HIGHLIGHT BOX ===== */
+        .highlight-box {
+            background: rgba(33, 150, 243, 0.08);
+            border-left: 4px solid #2196F3;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #e8e8f0;
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(13, 13, 34, 0.6);
+            padding: 40px 40px 24px;
+            text-align: center;
+        }
+        .footer img {
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.85;
+        }
+        .footer p {
+            color: #7a7a90;
+            font-size: 14px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px 24px;
+            margin-bottom: 16px;
+            list-style: none;
+            flex-wrap: wrap;
+            padding: 0 16px;
+        }
+        .footer-links a {
+            color: #8a8aa0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #2196F3;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar { padding: 14px 20px; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(17, 17, 40, 0.97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 8px;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                border-left: 1px solid rgba(33, 150, 243, 0.1);
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 16px; padding: 12px 0; }
+            .menu-toggle { display: flex; }
+            .article-wrapper { padding: 80px 20px 40px; }
+            .article-header h1 { font-size: 1.7rem; }
+            .article-content h2 { font-size: 1.3rem; }
+            .footer { padding: 32px 20px 20px; }
+            .footer-links { gap: 12px 16px; }
+            .footer-links a { font-size: 13px; }
+            .glass-card { padding: 20px; }
+            .cta-card { padding: 28px 20px; }
+            .cta-card h2 { font-size: 1.4rem; }
+            .cta-btn { padding: 12px 28px; font-size: 0.95rem; }
+        }
+        @media (max-width: 480px) {
+            .article-header h1 { font-size: 1.45rem; }
+            .article-meta { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-logo">
+            <img src="../imagens/logo.png" alt="Just Fast Technologies logo" class="navbar-icon">
+            <img src="../imagens/sublogo.png" alt="Just Fast - Desenvolvimento web e mobile" class="navbar-text">
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html#inicio" data-pt="Início" data-en="Home" data-es="Inicio">Início</a></li>
+            <li><a href="../index.html#servicos" data-pt="Serviços" data-en="Services" data-es="Servicios">Serviços</a></li>
+            <li><a href="../portfolio.html" data-pt="Portfólio" data-en="Portfolio" data-es="Portfolio">Portfólio</a></li>
+            <li><a href="../blog.html" data-pt="Blog" data-en="Blog" data-es="Blog">Blog</a></li>
+            <li><a href="../index.html#contato" data-pt="Contato" data-en="Contact" data-es="Contacto">Contato</a></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Article -->
+    <main class="article-wrapper">
+
+        <header class="article-header">
+            <span class="article-tag" data-pt="E-commerce" data-en="E-commerce" data-es="E-commerce">E-commerce</span>
+            <h1 data-pt="E-commerce Sob Medida vs Shopify: Quando Vale a Pena Investir em uma Loja Própria?" data-en="Custom E-commerce vs Shopify: When Is It Worth Building Your Own Store?" data-es="E-commerce a Medida vs Shopify: Cuando Vale la Pena Invertir en una Tienda Propia?">E-commerce Sob Medida vs Shopify: Quando Vale a Pena Investir em uma Loja Propria?</h1>
+            <div class="article-meta">
+                <span>
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span data-pt="15 Set 2026" data-en="Sep 15, 2026" data-es="15 Sep 2026">15 Set 2026</span>
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span data-pt="7 min de leitura" data-en="7 min read" data-es="7 min de lectura">7 min de leitura</span>
+                </span>
+            </div>
+        </header>
+        <div class="article-divider"></div>
+
+        <article class="article-content">
+
+            <!-- 1. Intro -->
+            <p data-pt="Se você está planejando vender online, uma das primeiras decisões que precisa tomar e: usar uma plataforma pronta como Shopify ou Nuvemshop, ou investir em um e-commerce sob medida? Essa escolha impacta diretamente seus custos, sua capacidade de crescimento e a experiência que seus clientes terão." data-en="If you're planning to sell online, one of the first decisions you need to make is: use a ready-made platform like Shopify or BigCommerce, or invest in a custom-built e-commerce? This choice directly impacts your costs, growth capacity, and the experience your customers will have." data-es="Si estas planeando vender en linea, una de las primeras decisiones que debes tomar es: usar una plataforma lista como Shopify o Tiendanube, o invertir en un e-commerce a medida? Esta eleccion impacta directamente tus costos, tu capacidad de crecimiento y la experiencia que tendran tus clientes.">Se você esta planejando vender online, uma das primeiras decisões que precisa tomar e: usar uma plataforma pronta como Shopify ou Nuvemshop, ou investir em um e-commerce sob medida? Essa escolha impacta diretamente seus custos, sua capacidade de crescimento e a experiência que seus clientes terão.</p>
+
+            <p data-pt="Não existe resposta universal. Cada modelo tem vantagens claras dependendo do estágio do seu negócio, do seu orçamento e da complexidade das suas operações. Vamos analisar em detalhes para você tomar a melhor decisão." data-en="There is no universal answer. Each model has clear advantages depending on your business stage, budget, and operational complexity. Let's break it down so you can make the best decision." data-es="No existe una respuesta universal. Cada modelo tiene ventajas claras dependiendo de la etapa de tu negocio, tu presupuesto y la complejidad de tus operaciones. Vamos a analizarlo en detalle para que tomes la mejor decision.">Não existe resposta universal. Cada modelo tem vantagens claras dependendo do estágio do seu negócio, do seu orçamento e da complexidade das suas operações. Vamos analisar em detalhes para você tomar a melhor decisão.</p>
+
+            <!-- 2. O que é Shopify/Nuvemshop -->
+            <h2 data-pt="O Que São Plataformas Como Shopify e Nuvemshop?" data-en="What Are Platforms Like Shopify and BigCommerce?" data-es="Que Son Plataformas Como Shopify y Tiendanube?">O Que São Plataformas Como Shopify e Nuvemshop?</h2>
+
+            <p data-pt="Shopify, Nuvemshop e similares são plataformas SaaS (Software as a Service) que permitem criar uma loja virtual rapidamente. Você paga uma mensalidade, escolhe um template, configura seus produtos e começa a vender." data-en="Shopify, BigCommerce, and similar platforms are SaaS (Software as a Service) solutions that let you create an online store quickly. You pay a monthly fee, choose a template, set up your products, and start selling." data-es="Shopify, Tiendanube y similares son plataformas SaaS (Software as a Service) que permiten crear una tienda virtual rapidamente. Pagas una mensualidad, eliges una plantilla, configuras tus productos y comienzas a vender.">Shopify, Nuvemshop e similares são plataformas SaaS (Software as a Service) que permitem criar uma loja virtual rapidamente. Você paga uma mensalidade, escolhe um template, configura seus produtos e começa a vender.</p>
+
+            <p data-pt="As vantagens são claras: simplicidade, velocidade de lançamento e suporte técnico incluso. Porém, a personalização é limitada aos temas e plugins disponíveis, e você não é dono da tecnologia — está alugando." data-en="The advantages are clear: simplicity, fast launch speed, and included technical support. However, customization is limited to available themes and plugins, and you don't own the technology — you're renting it." data-es="Las ventajas son claras: simplicidad, velocidad de lanzamiento y soporte tecnico incluido. Sin embargo, la personalizacion se limita a los temas y plugins disponibles, y no eres dueno de la tecnologia — la estas alquilando.">As vantagens são claras: simplicidade, velocidade de lançamento e suporte técnico incluso. Porém, a personalização é limitada aos temas e plugins disponíveis, e você não é dono da tecnologia — está alugando.</p>
+
+            <!-- 3. O que é e-commerce sob medida -->
+            <h2 data-pt="O Que é um E-commerce Sob Medida?" data-en="What Is a Custom-Built E-commerce?" data-es="Que Es un E-commerce a Medida?">O Que é um E-commerce Sob Medida?</h2>
+
+            <p data-pt="Um e-commerce sob medida é desenvolvido do zero com Flutter Web e Firebase (ou Supabase), especificamente para as necessidades do seu negócio. Cada funcionalidade — do checkout ao painel administrativo — é construída pensando na sua operação, com integrações de pagamento via Stripe ou MercadoPago." data-en="A custom-built e-commerce is developed from scratch with Flutter Web and Firebase (or Supabase), specifically for your business needs. Every feature — from checkout to the admin panel — is built with your operation in mind, with payment integrations via Stripe or MercadoPago." data-es="Un e-commerce a medida se desarrolla desde cero con Flutter Web y Firebase (o Supabase), especificamente para las necesidades de tu negocio. Cada funcionalidad — del checkout al panel administrativo — se construye pensando en tu operacion, con integraciones de pago via Stripe o MercadoPago.">Um e-commerce sob medida é desenvolvido do zero com Flutter Web e Firebase (ou Supabase), especificamente para as necessidades do seu negócio. Cada funcionalidade — do checkout ao painel administrativo — é construída pensando na sua operação, com integrações de pagamento via Stripe ou MercadoPago.</p>
+
+            <p data-pt="Você tem controle total sobre o design, a experiência do usuário, as integrações e a escalabilidade. O código é seu, a hospedagem é sua escolha, e não há taxas de transação impostas pela plataforma." data-en="You have full control over design, user experience, integrations, and scalability. The code is yours, hosting is your choice, and there are no transaction fees imposed by the platform." data-es="Tienes control total sobre el diseno, la experiencia del usuario, las integraciones y la escalabilidad. El codigo es tuyo, el hosting es tu eleccion, y no hay tasas de transaccion impuestas por la plataforma.">Você tem controle total sobre o design, a experiência do usuário, as integrações e a escalabilidade. O código é seu, a hospedagem é sua escolha, e não há taxas de transação impostas pela plataforma.</p>
+
+            <!-- 4. Tabela Comparativa -->
+            <h2 data-pt="Comparativo Direto" data-en="Direct Comparison" data-es="Comparativa Directa">Comparativo Direto</h2>
+
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th data-pt="Critério" data-en="Criteria" data-es="Criterio">Criterio</th>
+                            <th data-pt="Shopify / Nuvemshop" data-en="Shopify / BigCommerce" data-es="Shopify / Tiendanube">Shopify / Nuvemshop</th>
+                            <th data-pt="Sob Medida" data-en="Custom-Built" data-es="A Medida">Sob Medida</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-pt="Custo Mensal" data-en="Monthly Cost" data-es="Costo Mensual">Custo Mensal</td>
+                            <td data-pt="R$150 a R$2500/mês" data-en="$29 to $299/month" data-es="$29 a $299/mes">R$150 a R$2500/mês</td>
+                            <td class="highlight" data-pt="Apenas hospedagem (~R$30-100/mês)" data-en="Hosting only (~$10-30/month)" data-es="Solo hosting (~$10-30/mes)">Apenas hospedagem (~R$30-100/mês)</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Taxa por Transação" data-en="Transaction Fee" data-es="Tasa por Transaccion">Taxa por Transação</td>
+                            <td data-pt="2% a 3% por venda" data-en="2% to 3% per sale" data-es="2% a 3% por venta">2% a 3% por venda</td>
+                            <td class="highlight" data-pt="0% (apenas gateway)" data-en="0% (gateway only)" data-es="0% (solo gateway)">0% (apenas gateway)</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Personalização" data-en="Customization" data-es="Personalizacion">Personalização</td>
+                            <td data-pt="Limitada a temas/plugins" data-en="Limited to themes/plugins" data-es="Limitada a temas/plugins">Limitada a temas/plugins</td>
+                            <td class="highlight" data-pt="Total e ilimitada" data-en="Total and unlimited" data-es="Total e ilimitada">Total e ilimitada</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Integrações" data-en="Integrations" data-es="Integraciones">Integrações</td>
+                            <td data-pt="Via apps (muitos pagos)" data-en="Via apps (many paid)" data-es="Via apps (muchas de pago)">Via apps (muitos pagos)</td>
+                            <td class="highlight" data-pt="Diretas (ERP, logística, CRM)" data-en="Direct (ERP, logistics, CRM)" data-es="Directas (ERP, logistica, CRM)">Diretas (ERP, logistica, CRM)</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Escalabilidade" data-en="Scalability" data-es="Escalabilidad">Escalabilidade</td>
+                            <td data-pt="Limitada pelo plano" data-en="Limited by plan" data-es="Limitada por el plan">Limitada pelo plano</td>
+                            <td class="highlight" data-pt="Ilimitada" data-en="Unlimited" data-es="Ilimitada">Ilimitada</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Controle de SEO" data-en="SEO Control" data-es="Control de SEO">Controle de SEO</td>
+                            <td data-pt="Básico" data-en="Basic" data-es="Basico">Básico</td>
+                            <td class="highlight" data-pt="Avançado e completo" data-en="Advanced and complete" data-es="Avanzado y completo">Avancado e completo</td>
+                        </tr>
+                        <tr>
+                            <td data-pt="Propriedade" data-en="Ownership" data-es="Propiedad">Propriedade</td>
+                            <td data-pt="Você aluga a plataforma" data-en="You rent the platform" data-es="Alquilas la plataforma">Você aluga a plataforma</td>
+                            <td class="highlight" data-pt="Você e dono do código" data-en="You own the code" data-es="Eres dueno del codigo">Você e dono do código</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 5. Quando Shopify Vence -->
+            <h2 data-pt="Quando Shopify ou Nuvemshop e a Melhor Escolha" data-en="When Shopify or BigCommerce Is the Best Choice" data-es="Cuando Shopify o Tiendanube Es la Mejor Eleccion">Quando Shopify ou Nuvemshop e a Melhor Escolha</h2>
+
+            <p data-pt="Plataformas prontas são ideais em cenários específicos:" data-en="Ready-made platforms are ideal in specific scenarios:" data-es="Las plataformas listas son ideales en escenarios especificos:">Plataformas prontas são ideais em cenários específicos:</p>
+
+            <ul>
+                <li data-pt="Você está começando e precisa validar um produto rapidamente" data-en="You're starting out and need to validate a product quickly" data-es="Estas comenzando y necesitas validar un producto rapidamente">Você está começando e precisa validar um produto rapidamente</li>
+                <li data-pt="Seu catálogo é pequeno (menos de 50 produtos)" data-en="Your catalog is small (less than 50 products)" data-es="Tu catalogo es pequeno (menos de 50 productos)">Seu catálogo é pequeno (menos de 50 produtos)</li>
+                <li data-pt="O orçamento inicial é limitado e precisa ir ao ar em poucos dias" data-en="Your initial budget is limited and you need to go live in a few days" data-es="El presupuesto inicial es limitado y necesitas salir al aire en pocos dias">O orçamento inicial é limitado e precisa ir ao ar em poucos dias</li>
+                <li data-pt="Você não tem necessidades técnicas complexas" data-en="You don't have complex technical requirements" data-es="No tienes necesidades tecnicas complejas">Você não tem necessidades técnicas complexas</li>
+                <li data-pt="Quer testar um nicho de mercado antes de investir mais" data-en="You want to test a market niche before investing more" data-es="Quieres probar un nicho de mercado antes de invertir mas">Quer testar um nicho de mercado antes de investir mais</li>
+            </ul>
+
+            <p data-pt="Se o objetivo é velocidade e simplicidade, essas plataformas entregam. Mas fique atento ao que acontece quando seu negócio cresce." data-en="If the goal is speed and simplicity, these platforms deliver. But pay attention to what happens when your business grows." data-es="Si el objetivo es velocidad y simplicidad, estas plataformas cumplen. Pero presta atencion a lo que sucede cuando tu negocio crece.">Se o objetivo é velocidade e simplicidade, essas plataformas entregam. Mas fique atento ao que acontece quando seu negócio cresce.</p>
+
+            <!-- 6. Quando Sob Medida Vence -->
+            <h2 data-pt="Quando um E-commerce Sob Medida é a Escolha Certa" data-en="When a Custom E-commerce Is the Right Choice" data-es="Cuando un E-commerce a Medida Es la Eleccion Correcta">Quando um E-commerce Sob Medida é a Escolha Certa</h2>
+
+            <p data-pt="O investimento em desenvolvimento sob medida se paga quando:" data-en="The investment in custom development pays off when:" data-es="La inversion en desarrollo a medida se paga cuando:">O investimento em desenvolvimento sob medida se paga quando:</p>
+
+            <ul>
+                <li data-pt="Você precisa de um fluxo de checkout único (assinaturas, combos, configuradores de produto)" data-en="You need a unique checkout flow (subscriptions, bundles, product configurators)" data-es="Necesitas un flujo de checkout unico (suscripciones, combos, configuradores de producto)">Você precisa de um fluxo de checkout único (assinaturas, combos, configuradores de produto)</li>
+                <li data-pt="Suas regras de negócio são complexas (preços por volume, descontos progressivos, B2B)" data-en="Your business rules are complex (volume pricing, progressive discounts, B2B)" data-es="Tus reglas de negocio son complejas (precios por volumen, descuentos progresivos, B2B)">Suas regras de negócio são complexas (preços por volume, descontos progressivos, B2B)</li>
+                <li data-pt="Precisa integrar diretamente com ERP, sistemas de logística ou CRM específicos" data-en="You need direct integration with specific ERP, logistics systems, or CRM" data-es="Necesitas integrar directamente con ERP, sistemas de logistica o CRM especificos">Precisa integrar diretamente com ERP, sistemas de logistica ou CRM especificos</li>
+                <li data-pt="Trabalha com modelos de assinatura ou recorrência" data-en="You work with subscription or recurring models" data-es="Trabajas con modelos de suscripcion o recurrencia">Trabalha com modelos de assinatura ou recorrencia</li>
+                <li data-pt="Seu volume de vendas e alto e as taxas de transação já pesam no faturamento" data-en="Your sales volume is high and transaction fees already weigh on your revenue" data-es="Tu volumen de ventas es alto y las tasas de transaccion ya pesan en tu facturacion">Seu volume de vendas e alto e as taxas de transação já pesam no faturamento</li>
+                <li data-pt="Controle total da marca e da experiência do cliente e prioridade" data-en="Complete brand and customer experience control is a priority" data-es="El control total de la marca y la experiencia del cliente es prioridad">Controle total da marca e da experiência do cliente e prioridade</li>
+            </ul>
+
+            <!-- 7. Custos Ocultos -->
+            <h2 data-pt="Os Custos Ocultos das Plataformas" data-en="The Hidden Costs of Platforms" data-es="Los Costos Ocultos de las Plataformas">Os Custos Ocultos das Plataformas</h2>
+
+            <p data-pt="O que parece barato no início pode se tornar caro com o tempo. Veja o que muitos empreendedores só descobrem depois:" data-en="What seems cheap at first can become expensive over time. Here's what many entrepreneurs only discover later:" data-es="Lo que parece barato al inicio puede volverse caro con el tiempo. Mira lo que muchos emprendedores solo descubren despues:">O que parece barato no inicio pode se tornar caro com o tempo. Veja o que muitos empreendedores só descobrem depois:</p>
+
+            <div class="glass-card">
+                <h3 data-pt="Mensalidades que se acumulam" data-en="Monthly fees that add up" data-es="Mensualidades que se acumulan">Mensalidades que se acumulam</h3>
+                <p data-pt="R$100/mês parecem pouco, mas são R$1.200/ano. Em 3 anos, você teria pago R$3.600 — quase o valor de um e-commerce próprio completo." data-en="$30/month seems like little, but that's $360/year. In 3 years, you would have paid $1,080 — more than half the cost of a complete custom e-commerce." data-es="$30/mes parecen poco, pero son $360/ano. En 3 anos, habrias pagado $1,080 — mas de la mitad del costo de un e-commerce propio completo.">R$100/mês parecem pouco, mas são R$1.200/ano. Em 3 anos, você teria pago R$3.600 — quase o valor de um e-commerce próprio completo.</p>
+
+                <h3 data-pt="Taxas por transação: o imposto invisível" data-en="Transaction fees: the invisible tax" data-es="Tasas por transaccion: el impuesto invisible">Taxas por transação: o imposto invisível</h3>
+                <p data-pt="Com 2% de taxa, se você vende R$50.000/mês, paga R$1.000 só de taxa para a plataforma — R$12.000 por ano. Esse valor financia facilmente a manutenção de um sistema próprio." data-en="With a 2% fee, if you sell $10,000/month, you pay $200 just in platform fees — $2,400 per year. That amount easily funds the maintenance of your own system." data-es="Con una tasa del 2%, si vendes $10,000/mes, pagas $200 solo en tasas de plataforma — $2,400 por ano. Ese monto financia facilmente el mantenimiento de un sistema propio.">Com 2% de taxa, se você vende R$50.000/mês, paga R$1.000 só de taxa para a plataforma — R$12.000 por ano. Esse valor financia facilmente a manutenção de um sistema próprio.</p>
+
+                <h3 data-pt="Apps e plugins pagos" data-en="Paid apps and plugins" data-es="Apps y plugins de pago">Apps e plugins pagos</h3>
+                <p data-pt="Quer avaliação de produtos? Plugin pago. Quer recuperação de carrinho abandonado? Plugin pago. Quer campo personalizado no cadastro? Plugin pago. Rapidamente a conta sobe." data-en="Want product reviews? Paid plugin. Want abandoned cart recovery? Paid plugin. Want custom registration fields? Paid plugin. The bill adds up quickly." data-es="Quieres resenas de productos? Plugin de pago. Quieres recuperacion de carrito abandonado? Plugin de pago. Quieres campos personalizados en el registro? Plugin de pago. La cuenta sube rapidamente.">Quer avaliação de produtos? Plugin pago. Quer recuperação de carrinho abandonado? Plugin pago. Quer campo personalizado no cadastro? Plugin pago. Rapidamente a conta sobe.</p>
+
+                <h3 data-pt="Migração limitada" data-en="Limited migration" data-es="Migracion limitada">Migração limitada</h3>
+                <p data-pt="Se um dia você quiser sair da plataforma, descobrirá que migrar dados de clientes, pedidos e produtos é complexo e caro. Com um sistema próprio, seus dados são seus desde o primeiro dia." data-en="If one day you want to leave the platform, you'll discover that migrating customer, order, and product data is complex and expensive. With your own system, your data is yours from day one." data-es="Si un dia quieres dejar la plataforma, descubriras que migrar datos de clientes, pedidos y productos es complejo y caro. Con un sistema propio, tus datos son tuyos desde el primer dia.">Se um dia você quiser sair da plataforma, descobrira que migrar dados de clientes, pedidos e produtos é complexo e caro. Com um sistema próprio, seus dados são seus desde o primeiro dia.</p>
+            </div>
+
+            <!-- 8. Quanto Custa -->
+            <h2 data-pt="Quanto Custa um E-commerce Sob Medida?" data-en="How Much Does a Custom E-commerce Cost?" data-es="Cuanto Cuesta un E-commerce a Medida?">Quanto Custa um E-commerce Sob Medida?</h2>
+
+            <p data-pt="Muita gente imagina que um e-commerce sob medida custa dezenas de milhares de reais. Na Just Fast Technologies, trabalhamos para tornar o desenvolvimento acessível sem comprometer a qualidade." data-en="Many people imagine that a custom e-commerce costs tens of thousands of dollars. At Just Fast Technologies, we work to make development accessible without compromising quality." data-es="Muchas personas imaginan que un e-commerce a medida cuesta decenas de miles de dolares. En Just Fast Technologies, trabajamos para hacer el desarrollo accesible sin comprometer la calidad.">Muita gente imagina que um e-commerce sob medida custa dezenas de milhares de reais. Na Just Fast Technologies, trabalhamos para tornar o desenvolvimento acessível sem comprometer a qualidade.</p>
+
+            <div class="highlight-box">
+                <p data-pt="E-commerce sob medida com Flutter Web a partir de R$3.500 — sem mensalidade de plataforma, sem taxa por transação, código 100% seu." data-en="Custom e-commerce with Flutter Web starting at $1,600 — no platform monthly fee, no transaction fee, 100% your code." data-es="E-commerce a medida con Flutter Web desde $1,600 — sin mensualidad de plataforma, sin tasa por transaccion, codigo 100% tuyo.">E-commerce sob medida com Flutter Web a partir de R$3.500 — sem mensalidade de plataforma, sem taxa por transação, código 100% seu.</p>
+            </div>
+
+            <p data-pt="Nosso processo inclui: análise das suas necessidades, design exclusivo, desenvolvimento completo com Flutter Web e Firebase (ou Supabase), integrações de pagamento (Stripe, MercadoPago), treinamento e suporte pós-lançamento. Você recebe uma loja virtual pronta para escalar, sem depender de ninguém." data-en="Our process includes: analysis of your needs, exclusive design, complete development with Flutter Web and Firebase (or Supabase), payment integrations (Stripe, MercadoPago), training, and post-launch support. You receive an online store ready to scale, without depending on anyone." data-es="Nuestro proceso incluye: analisis de tus necesidades, diseno exclusivo, desarrollo completo con Flutter Web y Firebase (o Supabase), integraciones de pago (Stripe, MercadoPago), capacitacion y soporte post-lanzamiento. Recibes una tienda virtual lista para escalar, sin depender de nadie.">Nosso processo inclui: análise das suas necessidades, design exclusivo, desenvolvimento completo com Flutter Web e Firebase (ou Supabase), integrações de pagamento (Stripe, MercadoPago), treinamento e suporte pós-lançamento. Você recebe uma loja virtual pronta para escalar, sem depender de ninguem.</p>
+
+        </article>
+
+        <!-- 9. CTA -->
+        <div class="glass-card cta-card">
+            <h2 data-pt="Quer uma Loja Virtual Sem Limites?" data-en="Want an Online Store Without Limits?" data-es="Quieres una Tienda Virtual Sin Limites?">Quer uma Loja Virtual Sem Limites?</h2>
+            <p data-pt="Fale com a equipe da Just Fast Technologies e descubra como um e-commerce sob medida com Flutter Web pode transformar o seu negócio. Sem taxas escondidas, sem limites de personalização." data-en="Talk to the Just Fast Technologies team and discover how a custom e-commerce built with Flutter Web can transform your business. No hidden fees, no customization limits." data-es="Habla con el equipo de Just Fast Technologies y descubre como un e-commerce a medida con Flutter Web puede transformar tu negocio. Sin tasas ocultas, sin limites de personalizacion.">Fale com a equipe da Just Fast Technologies e descubra como um e-commerce sob medida com Flutter Web pode transformar o seu negócio. Sem taxas escondidas, sem limites de personalização.</p>
+            <a href="../index.html#contato" class="cta-btn" data-pt="Solicitar Orçamento Grátis" data-en="Request a Free Quote" data-es="Solicitar Presupuesto Gratis">Solicitar Orçamento Gratis</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <img src="../imagens/logo_completa_2.png" alt="Just Fast Technologies" loading="lazy" width="200" height="60">
+        <ul class="footer-links">
+            <li><a href="../index.html#inicio" data-pt="Início" data-en="Home" data-es="Inicio">Início</a></li>
+            <li><a href="../index.html#servicos" data-pt="Serviços" data-en="Services" data-es="Servicios">Serviços</a></li>
+            <li><a href="../portfolio.html" data-pt="Portfólio" data-en="Portfolio" data-es="Portfolio">Portfólio</a></li>
+            <li><a href="../blog.html" data-pt="Blog" data-en="Blog" data-es="Blog">Blog</a></li>
+            <li><a href="../index.html#contato" data-pt="Contato" data-en="Contact" data-es="Contacto">Contato</a></li>
+        </ul>
+        <p data-pt="&copy; 2026 Just Fast Technologies. Todos os direitos reservados." data-en="&copy; 2026 Just Fast Technologies. All rights reserved." data-es="&copy; 2026 Just Fast Technologies. Todos los derechos reservados.">&copy; 2026 Just Fast Technologies. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // ===== MENU MOBILE =====
+        (function() {
+            var toggle = document.getElementById('menuToggle');
+            var navLinks = document.getElementById('navLinks');
+            toggle.addEventListener('click', function() {
+                toggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            navLinks.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    toggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        })();
+
+        // ===== APPLY LANGUAGE =====
+        (function applyLang() {
+            var saved = localStorage.getItem('jf-lang');
+            var lang;
+            if (saved) {
+                lang = saved;
+            } else {
+                var browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                if (browserLang.startsWith('pt')) lang = 'pt';
+                else if (browserLang.startsWith('es')) lang = 'es';
+                else lang = 'en';
+            }
+
+            var htmlLangs = { pt: 'pt-BR', en: 'en', es: 'es' };
+            document.documentElement.lang = htmlLangs[lang] || 'en';
+
+            document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+                var text = el.getAttribute('data-' + lang);
+                if (text) el.innerHTML = text;
+            });
+        })();
+    </script>
+
+</body>
+</html>

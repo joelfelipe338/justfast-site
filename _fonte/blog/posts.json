@@ -1,0 +1,156 @@
+[
+ {
+  "slug": "agentes-de-ia-para-empresas",
+  "data": "2026-10-13",
+  "tag": {
+   "pt": "Inteligência Artificial",
+   "en": "Artificial Intelligence",
+   "es": "Inteligencia Artificial"
+  },
+  "desc": {
+   "pt": "Descubra como agentes de IA estão transformando pequenas empresas. Automação de atendimento, vendas e operações — entenda o que são, quanto custam e como começar.",
+   "en": "Discover how AI agents are transforming small businesses. Automate customer service, sales, and operations — learn what they are, what they cost, and how to start.",
+   "es": "Descubra cómo los agentes de IA están transformando pequeñas empresas. Automatización de atención, ventas y operaciones — entienda qué son, cuánto cuestan y cómo empezar."
+  }
+ },
+ {
+  "slug": "painel-admin-completo",
+  "data": "2026-09-17",
+  "tag": {
+   "pt": "Caso Real",
+   "en": "Case Study",
+   "es": "Caso Real"
+  },
+  "desc": {
+   "pt": "O processo real de criação de um sistema de gestão personalizado — decisões, prazos e o que o cliente recebeu.",
+   "en": "The real process of building a custom management system — decisions, timelines and what the client got.",
+   "es": "El proceso real de creación de un sistema de gestión personalizado — decisiones, plazos y lo que el cliente recibió."
+  }
+ },
+ {
+  "slug": "app-com-ia-geracao-conteudo",
+  "data": "2026-09-17",
+  "tag": {
+   "pt": "Caso Real",
+   "en": "Case Study",
+   "es": "Caso Real"
+  },
+  "desc": {
+   "pt": "App mobile + painel web com assinatura e inteligência artificial para criação automática de conteúdo. Os bastidores do projeto.",
+   "en": "Mobile app + web panel with subscription and AI for automatic content creation. Behind the scenes of the project.",
+   "es": "App móvil + panel web con suscripción e inteligencia artificial para creación automática de contenido. Los detalles del proyecto."
+  }
+ },
+ {
+  "slug": "clientes-somem-quando-instagram-cai",
+  "data": "2026-09-17",
+  "tag": {
+   "pt": "Opinião",
+   "en": "Opinion",
+   "es": "Opinión"
+  },
+  "desc": {
+   "pt": "Se o Instagram cair agora, seus clientes te encontram? A verdade sobre depender só de redes sociais para vender.",
+   "en": "If Instagram goes down right now, can your customers find you? The truth about relying only on social media to sell.",
+   "es": "Si Instagram se cae ahora, ¿tus clientes te encuentran? La verdad sobre depender solo de redes sociales para vender."
+  }
+ },
+ {
+  "slug": "como-criar-app-com-assinatura",
+  "data": "2026-09-17",
+  "tag": {
+   "pt": "Apps & Receita",
+   "en": "Apps & Revenue",
+   "es": "Apps e Ingresos"
+  },
+  "desc": {
+   "pt": "Guia prático: sistema de pagamento recorrente, planos premium, integrações com Stripe e RevenueCat, e quanto custa desenvolver.",
+   "en": "Practical guide: recurring payment system, premium plans, Stripe and RevenueCat integrations, and how much it costs to build.",
+   "es": "Guía práctica: sistema de pago recurrente, planes premium, integraciones con Stripe y RevenueCat, y cuánto cuesta desarrollar."
+  }
+ },
+ {
+  "slug": "quanto-custa-criar-site",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "Desenvolvimento Web",
+   "en": "Web Development",
+   "es": "Desarrollo Web"
+  },
+  "desc": {
+   "pt": "Descubra os fatores que influênciam o preço de um site e como escolher a melhor opção para seu negócio.",
+   "en": "Discover the factors that influence website pricing and how to choose the best option for your business.",
+   "es": "Descubre los factores que influyen en el precio de un sitio web y cómo elegir la mejor opción para tu negocio."
+  }
+ },
+ {
+  "slug": "chatbot-com-ia",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "Inteligência Artificial",
+   "en": "Artificial Intelligence",
+   "es": "Inteligencia Artificial"
+  },
+  "desc": {
+   "pt": "Entenda como um chatbot com inteligência artificial pode automatizar seu atendimento e gerar mais leads.",
+   "en": "Understand how an AI chatbot can automate your customer service and generate more leads.",
+   "es": "Entiende cómo un chatbot con inteligencia artificial puede automatizar tu atención y generar más leads."
+  }
+ },
+ {
+  "slug": "app-personalizado-vs-pronto",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "Apps Mobile",
+   "en": "Mobile Apps",
+   "es": "Apps Móviles"
+  },
+  "desc": {
+   "pt": "Compare as vantagens de um app sob medida versus soluções prontas e descubra qual faz mais sentido.",
+   "en": "Compare the advantages of a custom app versus ready-made solutions and find out which makes more sense.",
+   "es": "Compara las ventajas de una app a medida versus soluciones listas y descubre cuál tiene más sentido."
+  }
+ },
+ {
+  "slug": "o-que-e-dashboard",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "Dashboard",
+   "en": "Dashboard",
+   "es": "Dashboard"
+  },
+  "desc": {
+   "pt": "Saiba como um painel de gestão personalizado pode transformar a tomada de decisão no seu negócio.",
+   "en": "Learn how a custom management panel can transform decision-making in your business.",
+   "es": "Aprende cómo un panel de gestión personalizado puede transformar la toma de decisiones en tu negocio."
+  }
+ },
+ {
+  "slug": "ia-geracao-conteudo",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "Inteligência Artificial",
+   "en": "Artificial Intelligence",
+   "es": "Inteligencia Artificial"
+  },
+  "desc": {
+   "pt": "Explore as possibilidades de automação de conteúdo com inteligência artificial e aumente sua produtividade.",
+   "en": "Explore content automation possibilities with artificial intelligence and boost your productivity.",
+   "es": "Explora las posibilidades de automatización de contenido con inteligencia artificial y aumenta tu productividad."
+  }
+ },
+ {
+  "slug": "ecommerce-sob-medida-vs-shopify",
+  "data": "2026-09-15",
+  "tag": {
+   "pt": "E-commerce",
+   "en": "E-commerce",
+   "es": "E-commerce"
+  },
+  "desc": {
+   "pt": "Analise os prós e contras de cada abordagem e entenda quando investir em uma loja virtual personalizada.",
+   "en": "Analyze the pros and cons of each approach and understand when to invest in a custom online store.",
+   "es": "Analiza los pros y contras de cada enfoque y entiende cuándo invertir en una tienda virtual personalizada."
+  }
+ }
+]
